@@ -1,12 +1,12 @@
 /* ---------- sonido: todo se sintetiza en el momento, sin archivos ----------
-   Buses: efectos (con reverberación), ambiente y música. La música sube de intensidad con el combate y se amortigua al leer. */
+   Dos buses: efectos (con reverberación) y ambiente. No hay música. */
 let AC=null,BUS=null,NB=null;
-function ac(){if(!save.snd&&!save.mus)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;c.release.value=.18;c.connect(AC.destination);
+function ac(){if(!save.snd)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;c.release.value=.18;c.connect(AC.destination);
     NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     const ir=AC.createBuffer(2,AC.sampleRate*1.9,AC.sampleRate);for(let k=0;k<2;k++){const q=ir.getChannelData(k);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/q.length,3.2)}
     const g=v=>{const n=AC.createGain();n.gain.value=v;return n},rv=AC.createConvolver();rv.buffer=ir;const wet=g(.32);rv.connect(wet);wet.connect(c);
     const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;lp.connect(c);
-    BUS={fx:g(1.5),rev:rv,mus:g(0),amb:g(0),lp};BUS.fx.connect(c);BUS.mus.connect(lp);BUS.amb.connect(lp)}
+    BUS={fx:g(1.5),rev:rv,amb:g(0),lp};BUS.fx.connect(c);BUS.amb.connect(lp)}
   if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 const panOf=x=>x===undefined?0:clamp((x/640-.5)*1.5,-.8,.8);
 function out(pan,send,bus){const n=AC.createGain();let o=n;if(pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=pan;n.connect(p);o=p}o.connect(bus||BUS.fx);if(send){const s=AC.createGain();s.gain.value=send;o.connect(s);s.connect(BUS.rev)}return n}
@@ -37,26 +37,11 @@ const sfx={
   win:()=>[[0,4,7],[5,9,12],[7,11,14],[12,16,19]].forEach((c,i)=>c.forEach(s=>tone(261.6*2**(s/12),261.6*2**(s/12),i===3?1.5:.32,.07,'sawtooth',{dl:i*.24,rev:.7,cut:2600,atk:.02}))),
   lose:()=>[[0,3,7],[-2,1,5],[-5,-2,2]].forEach((c,i)=>c.forEach(s=>tone(196*2**(s/12),196*2**(s/12),i===2?1.7:.5,.07,'sawtooth',{dl:i*.42,rev:.7,cut:900,atk:.04})))};
 
-/* música: percusión, bajo, cuerdas y metales por capas */
-const ROOT=[45,43,45,40,41,38,43,40,38],MODE=[[0,3,7],[-4,0,3],[-2,2,5],[0,3,7]];
-let mStep=0,mNext=0,mTimer=0,mInt=0,ambN=[];
-const hz=n=>440*2**((n-69)/12);
-function musicStart(){musicStop();if(!ac())return;mStep=0;mNext=AC.currentTime+.1;mTimer=setInterval(musicTick,60);ambience()}
-function musicStop(){clearInterval(mTimer);mTimer=0;ambN.forEach(n=>{try{n.stop()}catch(e){}});ambN=[];if(BUS){BUS.mus.gain.setTargetAtTime(0,AC.currentTime,.15);BUS.amb.gain.setTargetAtTime(0,AC.currentTime,.15)}}
-function musicTick(){if(!G||!AC||!BUS)return;const quiz=G.state!=='play',t=AC.currentTime;
-  BUS.mus.gain.setTargetAtTime(save.mus?(quiz?.42:.8):0,t,.3);BUS.amb.gain.setTargetAtTime(save.snd?(quiz?.4:1):0,t,.3);BUS.lp.frequency.setTargetAtTime(quiz?650:11000,t,.18);
-  const near=G.enemies.filter(e=>e.y>BARR*.55).length,want=G.boss?3.4:quiz?0:clamp(.5+G.enemies.length*.16+near*.4+(G.lives<3?.5:0),0,3);mInt+=(want-mInt)*.05;
-  if(document.hidden||!save.mus){mNext=Math.max(mNext,t+.1);return}
-  const s16=60/(G.boss?126:96+G.li*2)/4;while(mNext<t+.2){beatAt(mStep++,mNext,s16);mNext+=s16}}
-function beatAt(n,t,s){const b=BUS.mus,q=n%16,bar=Math.floor(n/16),r=ROOT[G.li],ch=MODE[Math.floor(bar/2)%4],o={bus:b,at:t};
-  if(n%32===0)for(const c of ch){tone(hz(r+12+c),hz(r+12+c),s*33,.05,'sawtooth',{...o,cut:520+mInt*260,atk:s*6,rev:.5});tone(hz(r+12+c)*1.004,hz(r+12+c)*1.004,s*33,.04,'sawtooth',{...o,cut:480+mInt*220,atk:s*8})}
-  if(q===0||(mInt>.8&&q===10)||(mInt>1.8&&q===6)){tone(92,38,.34,.5,'sine',o);noise(.07,900,120,.12,{...o})}
-  if(mInt>.9&&(q===4||q===12)){noise(.16,2600,900,.13,{...o,type:'bandpass',q:.6,rev:.35});tone(190,120,.09,.09,'triangle',o)}
-  if(mInt>1.3&&q>11&&bar%2)noise(.07,2600,1200,.05+.02*(q-11),{...o,type:'bandpass',q:.6});
-  if(mInt>.6&&n%2===0)noise(.03,9000,7000,q%4===0?.035:.02,{...o,type:'highpass'});
-  if(mInt>1.1&&[0,3,6,8,11,14].includes(q))tone(hz(r-12+ch[0]),hz(r-12+ch[0]),s*1.7,.2,'sawtooth',{...o,cut:300+mInt*170});
-  if(mInt>1.9&&q%4===2){const k=ch[(bar+q)%3];tone(hz(r+24+k),hz(r+24+k),s*1.4,.045,'square',{...o,cut:1500,rev:.4})}
-  if(mInt>2.5&&(q===0||q===7))for(const c of ch)tone(hz(r+c),hz(r+c),s*(q?5:3),.075,'sawtooth',{...o,cut:1300,atk:.02,rev:.4})}
+/* ambiente: suena durante el combate y se amortigua al leer */
+let mTimer=0,ambN=[];
+function ambStart(){ambStop();if(!ac())return;mTimer=setInterval(ambMix,80);ambience()}
+function ambStop(){clearInterval(mTimer);mTimer=0;ambN.forEach(n=>{try{n.stop()}catch(e){}});ambN=[];if(BUS)BUS.amb.gain.setTargetAtTime(0,AC.currentTime,.15)}
+function ambMix(){if(!G||!AC||!BUS)return;const quiz=G.state!=='play',t=AC.currentTime;BUS.amb.gain.setTargetAtTime(save.snd?(quiz?.4:1):0,t,.3);BUS.lp.frequency.setTargetAtTime(quiz?650:11000,t,.18)}
 /* ambiente propio de cada mapa */
 function loop(f,type,q,vol,lfo,depth){const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.value=vol;s.connect(b);b.connect(g);g.connect(BUS.amb);s.start();ambN.push(s);if(lfo){const o=AC.createOscillator(),k=AC.createGain();o.frequency.value=lfo;k.gain.value=depth;o.connect(k);k.connect(b.frequency);o.start();ambN.push(o)}}
 function ambience(){const f=LIGHT[G.li].fx;if(f==='rain'){loop(2600,'bandpass',.4,.2);loop(420,'lowpass',.5,.16)}else loop(f==='snow'?620:380,'bandpass',.9,f==='snow'||f==='dust'?.24:.13,.11,f==='snow'?320:190);if(f==='ember')loop(110,'lowpass',.8,.35,.2,40)}

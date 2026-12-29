@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>AI Act: Escuadra (sprites)</title>
-<meta name="claude:search" content="Juego de estudio en español sobre el Reglamento europeo de IA (AI Act). Diriges una escuadra que defiende una barricada, recoges pergaminos y respondes preguntas para mejorar. Incluye expedientes con casos de pymes, explicaciones con el texto de la norma, simulacro de examen, repaso espaciado y biblioteca de fichas. Estética militar ilustrada.">
+<meta name="claude:search" content="Juego de estudio en español sobre el Reglamento europeo de IA (AI Act). Diriges una escuadra que defiende una barricada, recoges pergaminos y respondes preguntas para mejorar. Incluye expedientes con casos de pymes, explicaciones con el texto de la norma, simulacro de examen, repaso espaciado y biblioteca de fichas. Combate en 3D con estética militar realista.">
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 //@@INC src/style.css@@
 </style></head><body>
 <div id="menu"></div>
 <div id="game" class="hidden">
- <div class="stage"><canvas id="cv"></canvas>
+ <div class="stage"><canvas id="gl" class="hidden"></canvas><canvas id="cv"></canvas>
   <div class="hud"><div class="hl"><b id="lvTitle"></b><span id="hSquad" role="img"></span></div>
    <div class="hr"><span id="hScore"></span><button id="bPause" aria-label="Pausa"><i></i><i></i></button></div></div>
   <div class="goal"><span id="hQ"></span><span id="hW"></span></div>
@@ -17,7 +17,9 @@
   <div id="hint"></div>
  </div>
 </div>
+<div id="load" class="hidden" role="status"><div><b></b><span>Preparando el terreno</span><p><i></i></p></div></div>
 <div id="modal" class="overlay hidden"><div class="box" id="modalBox" role="dialog" aria-modal="true"></div></div>
+<script src="lib/three.js"></script>
 <script>
 //@@INC data/01_base.js@@
 //@@INC data/02_ampliacion.js@@
@@ -32,6 +34,7 @@
 //@@INC src/estudio.js@@
 //@@INC src/audio.js@@
 //@@INC src/motor.js@@
+//@@INC src/tres.js@@
 //@@INC src/fondo.js@@
 //@@INC src/dibujo.js@@
 </script></body></html>

@@ -5,11 +5,12 @@ Juego web personal para estudiar el Reglamento (UE) 2024/1689 (AI Act). Uso priv
 (p. ej. Omnibus digital de IA) debe contrastarse con EUR-Lex/BOE/AESIA. Marcar dudas como `[VERIFICAR]`.
 
 ## Estructura
-- `src/` — `template.html`, `style.css`, `estudio.js` (menú, repaso espaciado, simulacro, expedientes), `motor.js` (combate), `audio.js` (efectos, ambiente y música sintetizados), `fondo.js` (fondo WebGL), `dibujo.js` (gráficos).
+- `src/` — `template.html`, `style.css`, `estudio.js` (menú, repaso espaciado, simulacro, expedientes), `motor.js` (lógica del combate), `tres.js` (combate en 3D con three.js), `audio.js` (efectos y ambiente sintetizados, sin música), `fondo.js` y `dibujo.js` (gráficos sencillos en 2D, de reserva).
+- `assets/r3/`, `assets/lib/` — modelos, texturas y three.js del modo 3D; origen y licencias en `CREDITOS.md`. `tools/` contiene los scripts que los generaron.
 - `data/` — preguntas y fichas por capas. **Las preguntas solo se AÑADEN al final**: el progreso guardado depende de su orden. Para corregir una, usa `FIX6` en `06_consolidado.js`. `08_expedientes.js` son los seis casos de pymes. `09_ley.js` guarda los textos legales (`l:1` literal, `l:0` resumen, `l:2` definición de las guías) y `10_porque.js` la explicación de cada pregunta: si añades una pregunta, añade también su línea ahí.
 - `assets/img/` — imágenes (jpg y webp). `m#.jpg` son máscaras: rojo = agua, verde = vegetación.
 - `build.py` — genera `dist/index.html` y copia `dist/img/`.
-- `tests/` — bot que juega los nueve niveles.
+- `tests/` — `contenido.js` valida las preguntas; `bot_dificultad.py` juega 20 partidas por nivel (`G3=1` con las medidas del 3D, `G3=0` con las del 2D).
 
 Contenido contrastado el 29 dic 2026 con el texto consolidado 02024R1689-20260727 (EUR-Lex).
 

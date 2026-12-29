@@ -10,4 +10,4 @@ out = root / "dist" / "index.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(s, encoding="utf-8")
 print(f"OK {out} ({len(s)/1e6:.2f} MB)")
-shutil.copytree(root / "assets" / "img", root / "dist" / "img", dirs_exist_ok=True)
+for d in ("img", "r3", "lib"): shutil.copytree(root / "assets" / d, root / "dist" / d, dirs_exist_ok=True)

@@ -1,12 +1,12 @@
 /* Estudio: progreso, repaso espaciado, ráfaga, simulacro, expedientes, biblioteca y menú */
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const KEY='aiact-escuadra-v1',EURLEX='https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727';
-const DEF=()=>({unlocked:1,best:{},stars:{},weak:{},right:{},srs:{},cases:{},exam:0,dif:1,snd:1,mus:1,stats:{a:0,c:0},v:16});
+const DEF=()=>({unlocked:1,best:{},stars:{},weak:{},right:{},srs:{},cases:{},exam:0,dif:1,snd:1,g3:1,stats:{a:0,c:0},v:18});
 let save=load();
 function load(){let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   const s=Object.assign(DEF(),o);
   /* v16: la 5-17 tenía mal la respuesta; se borra lo aprendido sobre ella */
-  if(o.stats&&!o.v){delete s.right['5-17'];delete s.weak['5-17']}s.v=16;return s}
+  if(o.stats&&!o.v){delete s.right['5-17'];delete s.weak['5-17']}delete s.mus;s.v=18;return s}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -119,15 +119,15 @@ function showCards(ks,t){modal(`<h2>${t}</h2>${ks.length?ks.map((k,i)=>cardHTML(
 const DIF=[['Recluta',.78,.8],['Normal',1,1],['Veterano',1.22,1.2]];
 function home(){closeModal();stopGame();$('#game').classList.add('hidden');$('#menu').classList.remove('hidden');
   const pct=save.stats.a?Math.round(100*save.stats.c/save.stats.a):0,due=dueList().length,cs=Object.keys(save.cases).length;
-  $('#menu').innerHTML=`<div class="hero"><div class="tx"><h1>AI Act:<br>Escuadra</h1><p>Defiende la barricada, recoge pergaminos y domina el Reglamento europeo de IA.</p></div><div class="sq">${'<img src="img/sol.webp" alt="">'.repeat(5)}</div><div class="ba"></div></div>
+  $('#menu').innerHTML=`<div class="hero"><div class="tx"><h1>AI Act:<br>Escuadra</h1><p>Defiende la barricada, recoge pergaminos y domina el Reglamento europeo de IA.</p></div></div>
   <div class="wrap"><div class="stats"><span><b>${mastered()} de ${totalQ()}</b>preguntas dominadas</span><span><b>${pct} %</b>de aciertos</span><span><b>${save.stats.a}</b>respuestas</span></div>
   <div class="modes"><button class="mode" id="m1"><b>Repaso de hoy</b><span>${due?due+(due===1?' pregunta pendiente':' preguntas pendientes'):'Nada pendiente'}</span></button><button class="mode" id="m2"><b>Expedientes</b><span>${cs} de ${EXP.length} casos de pymes resueltos</span></button><button class="mode" id="m3"><b>Simulacro</b><span>${save.exam?'Mejor marca: '+save.exam+' de 20':'20 preguntas, 15 minutos'}</span></button><button class="mode" id="m4"><b>Ráfaga de 10</b><span>Preguntas mezcladas</span></button><button class="mode" id="m5"><b>Biblioteca</b><span>Todas las fichas</span></button><button class="mode" id="m6"><b>Puntos débiles</b><span>Fichas de lo que fallas</span></button></div>
-  <h2 class="t">Campaña</h2><div class="grid">${LV.map((l,i)=>`<button class="lvl" data-l="${i}" ${i>=save.unlocked?'disabled':''} style="background-image:url(img/th${i}.jpg)"><span class="num">${i+1}</span>${starsH(save.stars[i]||0,'st').replace('<div','<span').replace('</div>','</span>')}<div><b>${esc(l.n)}</b><small>${i>=save.unlocked?'Supera el nivel anterior':masteredIn(i)+' de '+l.qs.length+' dominadas'}</small><p class="bar" style="margin-bottom:0"><i style="width:${100*masteredIn(i)/l.qs.length}%"></i></p></div></button>`).join('')}</div>
-  <div class="opt-row"><span>Dificultad del combate</span><span class="seg">${DIF.map((d,i)=>`<button data-d="${i}" class="${save.dif===i?'on':''}" aria-pressed="${save.dif===i}">${d[0]}</button>`).join('')}</span><button class="lk" id="snd">Efectos: ${save.snd?'sí':'no'}</button><button class="lk" id="mus">Música: ${save.mus?'sí':'no'}</button><button class="lk" id="all">Desbloquear todos los niveles</button><button class="lk" id="rst">Reiniciar progreso</button></div>
+  <h2 class="t">Campaña</h2><div class="grid">${LV.map((l,i)=>`<button class="lvl" data-l="${i}" ${i>=save.unlocked?'disabled':''} style="background-image:url(img/v${i}.jpg)"><span class="num">${i+1}</span>${starsH(save.stars[i]||0,'st').replace('<div','<span').replace('</div>','</span>')}<div><b>${esc(l.n)}</b><small>${i>=save.unlocked?'Supera el nivel anterior':masteredIn(i)+' de '+l.qs.length+' dominadas'}</small><p class="bar" style="margin-bottom:0"><i style="width:${100*masteredIn(i)/l.qs.length}%"></i></p></div></button>`).join('')}</div>
+  <div class="opt-row"><span>Dificultad del combate</span><span class="seg">${DIF.map((d,i)=>`<button data-d="${i}" class="${save.dif===i?'on':''}" aria-pressed="${save.dif===i}">${d[0]}</button>`).join('')}</span><button class="lk" id="snd">Efectos: ${save.snd?'sí':'no'}</button><button class="lk" id="g3">Gráficos: ${save.g3?'realistas':'sencillos'}</button><button class="lk" id="all">Desbloquear todos los niveles</button><button class="lk" id="rst">Reiniciar progreso</button></div>
   <footer>Contenido orientativo, contrastado el 29 dic 2026 con el <a href="${EURLEX}" target="_blank" rel="noopener">texto consolidado del Reglamento (UE) 2024/1689</a>. Es una herramienta de estudio, no asesoramiento jurídico.</footer></div>`;
   [review,cases,exam,blitz,()=>library(),()=>showCards(weakCards(),'Tus puntos débiles')].forEach((f,i)=>$('#m'+(i+1)).onclick=f);
   $$('.lvl').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
   $$('.seg button').forEach(b=>b.onclick=()=>{save.dif=+b.dataset.d;persist();$$('.seg button').forEach(x=>{const on=x===b;x.className=on?'on':'';x.setAttribute('aria-pressed',on)})});
-  $('#snd').onclick=e=>{save.snd=save.snd?0:1;persist();e.target.textContent='Efectos: '+(save.snd?'sí':'no');sfx.ok()};$('#mus').onclick=e=>{save.mus=save.mus?0:1;persist();e.target.textContent='Música: '+(save.mus?'sí':'no')};
+  $('#snd').onclick=e=>{save.snd=save.snd?0:1;persist();e.target.textContent='Efectos: '+(save.snd?'sí':'no');sfx.ok()};$('#g3').onclick=e=>{save.g3=save.g3?0:1;R3.fail=false;persist();e.target.textContent='Gráficos: '+(save.g3?'realistas':'sencillos')};
   $('#all').onclick=()=>{save.unlocked=LV.length;persist();home()};
   $('#rst').onclick=()=>{modal('<h2>¿Reiniciar el progreso?</h2><p>Se borran niveles, récords, repasos y puntos débiles guardados en este navegador.</p>'+btns(['y','Sí, reiniciar','r'],['mn','Cancelar','g']));$('#y').onclick=()=>{save=DEF();persist();home()};$('#mn').onclick=home}}
