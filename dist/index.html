@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>AI Act: Escuadra (sprites)</title>
-<meta name="claude:search" content="Juego de estudio en español sobre el Reglamento europeo de IA (AI Act). Diriges una escuadra que defiende una barricada, recoges pergaminos y respondes preguntas para mejorar. Incluye expedientes con casos de pymes, simulacro de examen, repaso espaciado y biblioteca de fichas. Estética militar ilustrada.">
+<meta name="claude:search" content="Juego de estudio en español sobre el Reglamento europeo de IA (AI Act). Diriges una escuadra que defiende una barricada, recoges pergaminos y respondes preguntas para mejorar. Incluye expedientes con casos de pymes, explicaciones con el texto de la norma, simulacro de examen, repaso espaciado y biblioteca de fichas. Estética militar ilustrada.">
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--pa:#d9cfae;--pa2:#efe7cf;--ink:#22271a;--mu:#555a42;--ol:#475231;--ol2:#2b3320;--red:#a92f1c;--line:#a99f7c;color-scheme:light}
@@ -65,6 +65,10 @@ details{background:#fffaf0;border:1px solid var(--line);border-radius:5px;paddin
 .res{display:grid;gap:7px;margin:12px 0}.res div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:15px}.res u{height:10px;background:#cfc49f;text-decoration:none}.res u i{display:block;height:100%;background:var(--ol)}
 .stars{justify-content:flex-start;display:flex;gap:6px;margin:4px 0 10px}.stars i{width:34px;height:34px;background:#cfc49f}.stars i.on{background:#c88a12}
 .ficha{border:2px solid var(--ol);padding:14px 16px;background:#fffaf0}.ficha .d{font-family:'Black Ops One',Impact,sans-serif;font-size:23px;line-height:1.15;color:var(--red)}
+.why{margin-top:14px;border-top:2px solid var(--ol);padding-top:4px}details.why{border-top:1px solid var(--line);padding-top:10px;margin-top:7px}.why h3{color:var(--red)}.why p{font-size:17px;line-height:1.5}
+.ley{margin:10px 0;padding:10px 14px;background:#fffaf0;border:1px solid var(--line);border-radius:5px}.ley.lit p{font-family:Georgia,'Times New Roman',serif}.ley p{font-size:16px;margin:.4em 0}.ley small{font-size:14px;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--ol);background:none;border-radius:20px;padding:9px 14px;min-height:44px}.chips button:hover{background:#fff}
+#cq{display:flex;gap:8px;margin-top:10px}#cq input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}#cqa p{white-space:pre-wrap}#cqa .q{font-weight:700;margin-top:14px}
 @media(max-width:600px){.hero .sq{right:-34px;opacity:.95}.hero .sq img:nth-child(n+4){display:none}.hero p{max-width:15em;font-size:16px}.grid{grid-template-columns:1fr 1fr}.lvl b{font-size:16px}.modes{grid-template-columns:1fr 1fr}.box{padding:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -554,6 +558,7 @@ const FIX6={
 "6-7":{e:"Art. 3, punto 14 ter, que remite a la Recomendación (UE) 2025/1099."},
 "6-22":{e:"El Reglamento remite a la Recomendación (UE) 2025/1099 (art. 3, punto 14 ter). Las cifras son las que recoge la Guía 1 (2.4.4)."},
 "6-26":{e:"Art. 17.2. Además, el art. 63 permite a las pymes sin empresas asociadas ni vinculadas cumplir algunos elementos de forma simplificada."},
+"6-27":{q:"Un banco es proveedor de un sistema de IA de alto riesgo y ya cumple su gobernanza interna sectorial. ¿Qué debe implantar igualmente (art. 17.4)?"},
 "7-6":{a:["Sigue obligando a tomar medidas, sin exigir un nivel concreto por persona","Se eliminó por completo del texto del Reglamento y ya no obliga a nadie","Pasó a aplicarse únicamente a partir del año 2030 en toda la Unión","Obliga ahora solo a las administraciones públicas, no a las empresas"],e:"Art. 4.1 (texto consolidado): proveedores y responsables del despliegue «adoptarán medidas». Sigue siendo una obligación, aunque más suave que la original."},
 "7-11":{e:"TJUE, sentencia de 7 dic 2023, C-634/21 (SCHUFA): cuenta si la decisión final depende en gran medida del scoring."},
 "7-14":{e:"Art. 4 bis (nuevo). Solo si otros datos, como los sintéticos o anonimizados, no bastan, y con límites de acceso, reutilización y borrado."},
@@ -731,10 +736,326 @@ const EXP=[
  f:{r:'NO CONCLUYENTE, REQUIERE REVISIÓN',c:'Baja',k:['30 días: inventario, corte de usos de riesgo, política y herramienta aprobada.','90 días: contratos de encargado, formación, responsable y un análisis por cada uso.','Consultar a un DPO o abogado sobre la posible brecha.'],m:'Usos reales, datos introducidos y cuentas empleadas.',o:'EIPD y FRIA: decidir caso por caso cuando exista el inventario.'}}
 ];
 
+/* Textos legales. l:1 = literal del texto consolidado 02024R1689-20260727 (con […] donde se recorta). l:2 = definición tal como la recogen las Guías 1 y 2. l:0 = resumen propio, no literal. n = artículo para el enlace. */
+const LEY={
+a2:{t:'Art. 2 · Ámbito',n:2,l:0,x:'Alcanza a proveedores que comercializan en la UE estén donde estén, a responsables del despliegue establecidos en la UE y a los de fuera si los resultados se usan en la UE; también a importadores y distribuidores.'},
+a2x:{t:'Art. 2 · Exclusiones',n:2,l:0,x:'Quedan fuera los usos exclusivamente militares, de defensa o de seguridad nacional; la investigación y el desarrollo científicos como única finalidad; la actividad previa a la comercialización, salvo pruebas en condiciones reales; y el uso personal no profesional. El software libre queda fuera salvo que sea de alto riesgo o entre en los arts. 5 o 50.'},
+a2d:{t:'Art. 2.7 · Datos personales',n:2,l:1,x:'El Derecho de la Unión en materia de protección de los datos personales, la intimidad y la confidencialidad de las comunicaciones se aplicará a los datos personales tratados en relación con los derechos y obligaciones establecidos en el presente Reglamento. Sin perjuicio de sus artículos 4 bis y 59, el presente Reglamento no afectará a los Reglamentos (UE) 2016/679 […]'},
+d1:{t:'Art. 3.1 · Sistema de IA',n:3,l:2,x:'Un sistema basado en una máquina que está diseñado para funcionar con distintos niveles de autonomía y que puede mostrar capacidad de adaptación tras el despliegue, y que, para objetivos explícitos o implícitos, infiere en la información de entrada que recibe la manera de generar resultados de salida, como predicciones, contenidos, recomendaciones o decisiones, que pueden influir en entornos físicos o virtuales.'},
+d3:{t:'Art. 3.3 · Proveedor',n:3,l:2,x:'Persona física o jurídica, autoridad pública, agencia u otro organismo que desarrolle o haga desarrollar un sistema de IA o un modelo de IA de uso general y lo introduzca en el mercado o lo ponga en servicio bajo su propio nombre o marca comercial, ya sea a título oneroso o gratuito.'},
+d4:{t:'Art. 3.4 · Responsable del despliegue',n:3,l:2,x:'Cualquier persona física o jurídica, autoridad pública, organismo o cualquier otra entidad que utilice un sistema de IA bajo su autoridad, salvo cuando dicho uso se enmarque en una actividad personal de carácter no profesional.'},
+d6:{t:'Art. 3.6 · Importador',n:3,l:2,x:'Toda persona física o jurídica físicamente presente o establecida en la Unión que introduzca en el mercado un sistema de IA que lleve el nombre o la marca comercial de […] una persona física o jurídica establecida fuera de la Unión.'},
+d7:{t:'Art. 3.7 · Distribuidor',n:3,l:2,x:'Toda persona física o jurídica que forme parte de la cadena de suministro, distinta del proveedor o el importador, que comercializa un sistema de IA en el mercado de la Unión.'},
+d23:{t:'Art. 3.23 · Modificación sustancial',n:3,l:2,x:'Un cambio en un sistema de IA tras su introducción en el mercado o puesta en servicio que no haya sido previsto o proyectado en la evaluación de la conformidad inicial realizada por el proveedor y a consecuencia del cual se vea afectado el cumplimiento […] o que dé lugar a una modificación de la finalidad prevista.'},
+d35:{t:'Art. 3 · Identificación y verificación biométrica',n:3,l:2,x:'Identificación: reconocimiento automatizado de características humanas para determinar la identidad de una persona comparando sus datos con los de personas almacenados en una base de datos. Verificación: verificación automatizada y uno-a-uno, incluida la autenticación, de la identidad de las personas físicas.'},
+d60:{t:'Art. 3.60 · Ultrafalsificación',n:3,l:2,x:'Un contenido de imagen, audio o vídeo generado o manipulado por una IA que se asemeja a personas, objetos, lugares, entidades o sucesos reales y que puede inducir a una persona a pensar erróneamente que son auténticos o verídicos.'},
+d63:{t:'Art. 3.63 · Modelo de uso general',n:3,l:2,x:'Modelo de IA entrenado con un gran volumen de datos utilizando autosupervisión a gran escala, que presenta un grado considerable de generalidad y es capaz de realizar de manera competente una gran variedad de tareas distintas […] y que puede integrarse en diversos sistemas o aplicaciones posteriores.'},
+smc:{t:'Art. 3.14 ter · Pequeña empresa de mediana capitalización',n:3,l:1,x:'Una empresa pequeña de mediana capitalización, tal como se define en el punto 2 del anexo de la Recomendación (UE) 2025/1099.'},
+a4:{t:'Art. 4.1 · Alfabetización',n:4,l:1,x:'Los proveedores y responsables del despliegue de sistemas de IA adoptarán medidas para apoyar la promoción de la alfabetización en materia de IA de su personal y demás personas que se encarguen en su nombre del funcionamiento y la utilización de sistemas de IA […] Esta obligación no exige que los proveedores o los responsables del despliegue garanticen un nivel específico de alfabetización en materia de IA de ninguna persona en particular.'},
+a4b:{t:'Art. 4 bis · Datos sensibles y sesgos',n:4,l:1,x:'[…] podrán tratar excepcionalmente las categorías especiales de datos personales siempre que ofrezcan las garantías adecuadas en relación con los derechos y las libertades fundamentales de las personas físicas. […] El presente apartado no crea obligación alguna de llevar a cabo dicha detección y corrección de sesgos.'},
+a5a:{t:'Art. 5.1.a · Manipulación',n:5,l:1,x:'[…] un sistema de IA que se sirva de técnicas subliminales que trasciendan la conciencia de una persona o de técnicas deliberadamente manipuladoras o engañosas con el objetivo o el efecto de alterar de manera sustancial el comportamiento de una persona […] de un modo que provoque, o sea razonablemente probable que provoque, perjuicios considerables.'},
+a5b:{t:'Art. 5.1.b · Vulnerabilidades',n:5,l:1,x:'[…] un sistema de IA que explote alguna de las vulnerabilidades de una persona física o un determinado colectivo de personas derivadas de su edad o discapacidad, o de una situación social o económica específica, con la finalidad o el efecto de alterar de manera sustancial el comportamiento de dicha persona […] de un modo que provoque, o sea razonablemente probable que provoque, perjuicios considerables.'},
+a5bb:{t:'Art. 5.1, b bis) y b ter)',n:5,l:1,x:'b bis) […] un sistema de IA que genere o manipule imágenes, vídeos o audios realistas o material similar de las partes íntimas de una persona física identificable […] sin el consentimiento libre, específico, informado e inequívoco y explícito de dicha persona. b ter) […] material o espectáculos en el sentido del artículo 2, letras c) y e), de la Directiva 2011/93/UE.'},
+a51b:{t:'Art. 5.1 bis · Cuándo se prohíbe',n:5,l:1,x:'[…] solo estará prohibida cuando: i) dicha generación o manipulación sea la finalidad prevista del sistema de IA, o ii) el diseño, el entrenamiento, la arquitectura, las capacidades o las funcionalidades […] hagan que esa generación o manipulación sea un resultado razonablemente previsible y reproducible […] y el sistema no disponga de medidas técnicas de seguridad razonables y adecuadas.'},
+a5c:{t:'Art. 5.1.c · Puntuación social',n:5,l:1,x:'[…] sistemas de IA para evaluar o clasificar a personas físicas o a colectivos de personas durante un período determinado de tiempo atendiendo a su comportamiento social o a características personales […] de forma que la puntuación ciudadana resultante provoque […] un trato perjudicial o desfavorable […] que sea injustificado o desproporcionado.'},
+a5d:{t:'Art. 5.1.d · Predicción de delitos',n:5,l:1,x:'[…] valorar o predecir el riesgo de que una persona física cometa un delito basándose únicamente en la elaboración del perfil de una persona física o en la evaluación de los rasgos y características de su personalidad; esta prohibición no se aplicará a los sistemas de IA utilizados para apoyar la valoración humana […] que ya se base en hechos objetivos y verificables.'},
+a5e:{t:'Art. 5.1.e · Extracción de caras',n:5,l:1,x:'[…] sistemas de IA que creen o amplíen bases de datos de reconocimiento facial mediante la extracción no selectiva de imágenes faciales de internet o de circuitos cerrados de televisión.'},
+a5f:{t:'Art. 5.1.f · Emociones',n:5,l:1,x:'[…] sistemas de IA para inferir las emociones de una persona física en los lugares de trabajo y en los centros educativos, excepto cuando el sistema de IA esté destinado a ser instalado o introducido en el mercado por motivos médicos o de seguridad.'},
+a5g:{t:'Art. 5.1.g · Categorización biométrica',n:5,l:1,x:'[…] sistemas de categorización biométrica que clasifiquen individualmente a las personas físicas sobre la base de sus datos biométricos para deducir o inferir su raza, opiniones políticas, afiliación sindical, convicciones religiosas o filosóficas, vida sexual u orientación sexual.'},
+a5h:{t:'Art. 5.1.h · Identificación en tiempo real',n:5,l:1,x:'El uso de sistemas de identificación biométrica remota «en tiempo real» en espacios de acceso público con fines de garantía del cumplimiento del Derecho, salvo y en la medida en que dicho uso sea estrictamente necesario para alcanzar uno o varios de los objetivos siguientes […]'},
+a53a:{t:'Art. 5.3 · Autorización previa',n:5,l:1,x:'[…] estará supeditado a la concesión de una autorización previa por parte de una autoridad judicial o una autoridad administrativa independiente cuya decisión sea vinculante […] No obstante, en una situación de urgencia debidamente justificada, se podrá empezar a utilizar tal sistema sin autorización siempre que se solicite dicha autorización sin demora indebida, a más tardar en un plazo de veinticuatro horas.'},
+a61:{t:'Art. 6.1 · Alto riesgo por producto',n:6,l:1,x:'[…] un sistema de IA se considerará de alto riesgo cuando reúna las dos condiciones […]: a) que el sistema de IA esté destinado a ser utilizado como componente de seguridad de un producto […] o que el propio sistema de IA sea uno de dichos productos, y b) que el producto […] deba someterse a una evaluación de la conformidad de terceros.'},
+a61b:{t:'Art. 6.1 bis y 1 ter',n:6,l:1,x:'1 bis. […] los sistemas de IA que se utilicen únicamente para aspectos no relacionados con la seguridad en los ámbitos de la asistencia al usuario, la optimización del rendimiento, la eficiencia del servicio, la automatización, la comodidad o el control de calidad no se considerarán componentes de seguridad. 1 ter. No obstante […], los sistemas de IA cuyo fallo o defecto de funcionamiento pueda poner en peligro la salud y la seguridad se considerarán componentes de seguridad.'},
+a62:{t:'Art. 6.2 · Alto riesgo por uso',n:6,l:1,x:'Además de los sistemas de IA de alto riesgo a que se refiere el apartado 1, también se considerarán de alto riesgo los sistemas de IA contemplados en el anexo III.'},
+a63:{t:'Art. 6.3 · Excepciones',n:6,l:1,x:'[…] no se considerará de alto riesgo cuando no plantee un riesgo importante de causar un perjuicio […], también al no influir sustancialmente en el resultado de la toma de decisiones. […] a) que el sistema de IA esté destinado a realizar una tarea de procedimiento limitada […] d) […] una tarea preparatoria para una evaluación.'},
+a63p:{t:'Art. 6.3, párrafo final · Perfiles',n:6,l:1,x:'No obstante lo dispuesto en el párrafo primero, los sistemas de IA a que se refiere el anexo III siempre se considerarán de alto riesgo cuando el sistema de IA efectúe la elaboración de perfiles de personas físicas.'},
+a64:{t:'Art. 6.4 · Documentar',n:6,l:1,x:'El proveedor que considere que un sistema de IA contemplado en el anexo III no es de alto riesgo documentará su evaluación antes de que dicho sistema sea introducido en el mercado o puesto en servicio. Dicho proveedor estará sujeto a la obligación de registro establecida en el artículo 49, apartado 2.'},
+a65:{t:'Art. 6.5 · Directrices',n:6,l:1,x:'La Comisión […] proporcionará directrices que especifiquen la aplicación práctica del presente artículo […] junto con una lista exhaustiva de ejemplos prácticos de casos de uso de sistemas de IA que sean de alto riesgo y que no sean de alto riesgo.'},
+an3:{t:'Anexo III · Las ocho áreas',n:6,l:0,x:'1) Biometría, salvo la mera verificación. 2) Infraestructuras críticas. 3) Educación y formación. 4) Empleo y gestión de trabajadores. 5) Servicios esenciales: ayudas públicas, solvencia, seguros de vida y salud, emergencias. 6) Cumplimiento del Derecho. 7) Migración y fronteras. 8) Justicia y procesos democráticos.'},
+req:{t:'Arts. 8 a 17 · Requisitos y deberes del proveedor',n:16,l:0,x:'Gestión de riesgos, gobernanza de datos, documentación técnica, registros, transparencia hacia quien despliega, supervisión humana, precisión, solidez y ciberseguridad; además, sistema de gestión de la calidad.'},
+a11:{t:'Art. 11.1 · Documentación simplificada',n:11,l:1,x:'Las pymes —incluidas las empresas emergentes— y las pequeñas empresas de mediana capitalización podrán presentar los elementos de la documentación técnica especificada en el anexo IV de manera simplificada. […] Los organismos notificados aceptarán dicho formulario a efectos de la evaluación de la conformidad.'},
+a171:{t:'Art. 17.1 · Sistema de calidad',n:17,l:0,x:'El proveedor de alto riesgo debe tener un sistema documentado con políticas, procedimientos e instrucciones que cubra al menos trece elementos, letras a) a m).'},
+a172:{t:'Art. 17.2 · Proporcionalidad',n:17,l:1,x:'La aplicación de los aspectos mencionados en el apartado 1 será proporcional al tamaño de la organización del proveedor […] Los proveedores respetarán, en todo caso, el grado de rigor y el nivel de protección requerido para garantizar la conformidad de sus sistemas de IA de alto riesgo.'},
+a174:{t:'Art. 17.4 · Entidades financieras',n:17,l:0,x:'Si el proveedor es una entidad financiera que respeta sus normas sectoriales de gobernanza interna, se da por cumplida la obligación de tener sistema de calidad, salvo las letras g) riesgos, h) vigilancia poscomercialización e i) incidentes graves.'},
+a22:{t:'Art. 22 · Representante autorizado',n:22,l:0,x:'El proveedor de alto riesgo establecido fuera de la UE nombra por escrito, antes de comercializar, un representante autorizado establecido en la Unión.'},
+a23:{t:'Art. 23 · Importador',n:23,l:0,x:'Antes de comercializar comprueba la evaluación de la conformidad, la documentación técnica, el marcado CE y el representante autorizado. Conserva copia de certificado, instrucciones y declaración durante diez años.'},
+a24:{t:'Art. 24 · Distribuidor',n:24,l:0,x:'Comprueba el marcado CE, la declaración de conformidad y las instrucciones, y que proveedor e importador hayan cumplido lo suyo. Si ve un incumplimiento, no comercializa.'},
+a251:{t:'Art. 25.1 · Pasar a ser proveedor',n:25,l:0,x:'Cualquier distribuidor, importador, responsable del despliegue o tercero pasa a ser proveedor de un sistema de alto riesgo si le pone su nombre o marca, lo modifica sustancialmente o cambia la finalidad de un sistema de modo que se convierta en alto riesgo.'},
+a252:{t:'Art. 25.2 · Cooperación',n:25,l:1,x:'[…] el proveedor que inicialmente haya introducido en el mercado el sistema de IA […] dejará de ser considerado proveedor de ese sistema de IA específico […] Ese proveedor inicial cooperará estrechamente con los nuevos proveedores, pondrá a disposición la información necesaria y proporcionará el acceso técnico […] El presente apartado no se aplicará en los casos en que el proveedor inicial haya indicado claramente que su sistema de IA no debe ser transformado en un sistema de IA de alto riesgo.'},
+a254:{t:'Art. 25.4 · Acuerdo escrito',n:25,l:1,x:'El proveedor de un sistema de IA de alto riesgo y el tercero que suministre un sistema de IA, un modelo de IA, herramientas, servicios, componentes o procesos que se utilicen o integren en un sistema de IA de alto riesgo especificarán, mediante acuerdo escrito, la información, las capacidades, el acceso técnico y otra asistencia que sean necesarios.'},
+a262:{t:'Art. 26.2 · Supervisión humana',n:26,l:1,x:'Los responsables del despliegue encomendarán la supervisión humana a personas físicas que tengan la competencia, la formación y la autoridad necesarias.'},
+a264:{t:'Art. 26.4 · Datos de entrada',n:26,l:1,x:'[…] el responsable del despliegue se asegurará de que los datos de entrada sean pertinentes y suficientemente representativos en vista de la finalidad prevista del sistema de IA de alto riesgo, en la medida en que ejerza el control sobre dichos datos.'},
+a265:{t:'Art. 26.5 · Vigilar y avisar',n:26,l:1,x:'Cuando los responsables del despliegue detecten un incidente grave, informarán asimismo inmediatamente de dicho incidente, en primer lugar, al proveedor y, a continuación, al importador o distribuidor y a la autoridad de vigilancia del mercado pertinente.'},
+a266:{t:'Art. 26.6 · Registros',n:26,l:1,x:'Los responsables del despliegue de sistemas de IA de alto riesgo conservarán los archivos de registro que los sistemas de IA de alto riesgo generen automáticamente en la medida en que dichos archivos estén bajo su control, durante un período de tiempo adecuado para la finalidad prevista […], de al menos seis meses.'},
+a267:{t:'Art. 26.7 · Informar a la plantilla',n:26,l:1,x:'Antes de poner en servicio o utilizar un sistema de IA de alto riesgo en el lugar de trabajo, los responsables del despliegue que sean empleadores informarán a los representantes de los trabajadores y a los trabajadores afectados de que estarán expuestos a la utilización del sistema de IA de alto riesgo.'},
+a2611:{t:'Art. 26.11 · Informar a los afectados',n:26,l:1,x:'[…] los responsables del despliegue de los sistemas de IA de alto riesgo a que se refiere el anexo III que tomen decisiones o ayuden a tomar decisiones relacionadas con personas físicas informarán a las personas físicas de que están expuestas a la utilización de los sistemas de IA de alto riesgo.'},
+a271:{t:'Art. 27.1 · FRIA',n:27,l:1,x:'[…] los responsables del despliegue que sean organismos de Derecho público, o entidades privadas que prestan servicios públicos, y los responsable del despliegue de sistemas de IA de alto riesgo a que se refiere el anexo III, punto 5, letras b) y c), llevarán a cabo una evaluación del impacto que la utilización de dichos sistemas puede tener en los derechos fundamentales.'},
+a271c:{t:'Art. 27.1 · Contenido de la FRIA',n:27,l:1,x:'a) una descripción de los procesos […]; b) […] período de tiempo […] y la frecuencia […]; c) las categorías de personas físicas y colectivos que puedan verse afectados […]; d) los riesgos de perjuicio específicos […]; e) […] medidas de supervisión humana […]; f) las medidas que deben adoptarse en caso de que dichos riesgos se materialicen.'},
+a274:{t:'Art. 27.4 · FRIA y EIPD',n:27,l:1,x:'Si ya se cumplen cualesquiera de las obligaciones establecidas en el presente artículo mediante la evaluación de impacto relativa a la protección de datos […], el responsable del despliegue podrá […] incluir referencias cruzadas a las secciones pertinentes de dicha evaluación […] o incluir las partes pertinentes de esta en la evaluación de impacto relativa a los derechos fundamentales.'},
+a28:{t:'Arts. 28 a 31 · Autoridad notificante y organismos notificados',n:28,l:0,x:'La autoridad notificante evalúa, designa, notifica y supervisa a los organismos de evaluación de la conformidad. El organismo notificado es independiente y evalúa sistemas de terceros.'},
+a40:{t:'Art. 40 · Normas armonizadas',n:40,l:0,x:'El sistema conforme a normas armonizadas publicadas en el Diario Oficial de la UE se presume conforme con los requisitos que esas normas cubran.'},
+a43:{t:'Art. 43 · Evaluación de la conformidad',n:43,l:0,x:'Biometría (Anexo III.1): control interno u organismo notificado si se aplican normas armonizadas o especificaciones comunes; si no, organismo notificado. Anexo III, puntos 2 a 8: control interno. Anexo I: procedimiento sectorial. Una modificación sustancial exige una evaluación nueva, salvo cambios predeterminados en sistemas que siguen aprendiendo.'},
+a47:{t:'Arts. 47 y 48 · Declaración y marcado CE',n:47,l:0,x:'El proveedor redacta una declaración UE de conformidad y la conserva diez años a disposición de las autoridades. Con ella asume la responsabilidad de que el sistema cumple los requisitos. El marcado CE lo hace visible.'},
+a49:{t:'Art. 49.2 · Registro',n:49,l:1,x:'Antes de introducir en el mercado o poner en servicio un sistema de IA sobre el que el proveedor haya llegado a la conclusión de que no es de alto riesgo de conformidad con el artículo 6, apartado 3, dicho proveedor […] registrarán ese sistema y a ellos mismos en la base de datos de la UE.'},
+a501:{t:'Art. 50.1 · Interacción con IA',n:50,l:1,x:'Los proveedores garantizarán que los sistemas de IA destinados a interactuar directamente con personas físicas se diseñen y desarrollen de forma que las personas físicas de que se trate estén informadas de que están interactuando con un sistema de IA, excepto cuando resulte evidente desde el punto de vista de una persona física razonablemente informada, atenta y perspicaz.'},
+a502:{t:'Art. 50.2 · Marcado',n:50,l:1,x:'Los proveedores de sistemas de IA […] que generen contenido sintético de audio, imagen, vídeo o texto, velarán por que los resultados de salida del sistema de IA estén marcados en un formato legible por máquina […] Esta obligación no se aplicará en la medida en que los sistemas de IA desempeñen una función de apoyo a la edición estándar o no alteren sustancialmente los datos de entrada.'},
+a503:{t:'Art. 50.3 · Emociones y biometría',n:50,l:1,x:'Los responsables del despliegue de un sistema de reconocimiento de emociones o de un sistema de categorización biométrica informarán del funcionamiento del sistema a las personas físicas expuestas a él.'},
+a504:{t:'Art. 50.4 · Ultrafalsificaciones',n:50,l:1,x:'Los responsables del despliegue de un sistema de IA que genere o manipule imágenes o contenidos de audio o vídeo que constituyan una ultrafalsificación harán público que estos contenidos o imágenes han sido generados o manipulados de manera artificial. […] Cuando el contenido forme parte de una obra […] manifiestamente creativos, satíricos, artísticos, de ficción o análogos, las obligaciones de transparencia […] se limitarán a la obligación de hacer pública la existencia de dicho contenido generado o manipulado artificialmente de una manera adecuada que no dificulte la exhibición o el disfrute de la obra.'},
+a504t:{t:'Art. 50.4 · Textos de interés público',n:50,l:1,x:'Los responsables del despliegue de un sistema de IA que genere o manipule texto que se publique con el fin de informar al público sobre asuntos de interés público divulgarán que el texto se ha generado o manipulado de manera artificial. Esta obligación no se aplicará […] cuando el contenido generado por IA haya sido sometido a un proceso de revisión humana o de control editorial y cuando una persona física o jurídica tenga la responsabilidad editorial.'},
+a505:{t:'Art. 50.5 · Cuándo informar',n:50,l:1,x:'La información a que se refieren los apartados 1 a 4 se facilitará a las personas físicas de que se trate de manera clara y distinguible a más tardar con ocasión de la primera interacción o exposición.'},
+a507:{t:'Art. 50.7 · Códigos',n:50,l:1,x:'La Comisión fomentará y facilitará la elaboración de códigos de buenas prácticas en el ámbito de la Unión para promover la aplicación efectiva de las obligaciones relativas a la detección, el marcado y el etiquetado de contenidos generados o manipulados de manera artificial.'},
+a51:{t:'Arts. 51 y 52 · Riesgo sistémico',n:51,l:0,x:'Se presume si el cálculo acumulado de entrenamiento supera 10^25 operaciones de coma flotante. El proveedor lo notifica a la Comisión sin demora y, como máximo, en dos semanas.'},
+a53:{t:'Art. 53 · Obligaciones GPAI',n:53,l:0,x:'Documentación técnica, información para quien integra el modelo, política de derechos de autor y resumen público suficientemente detallado del contenido de entrenamiento. Los modelos libres y abiertos se libran de las dos primeras, salvo riesgo sistémico.'},
+a55:{t:'Art. 55 · Obligaciones por riesgo sistémico',n:55,l:0,x:'Evaluar el modelo con pruebas adversarias, evaluar y mitigar riesgos sistémicos, documentar y comunicar incidentes graves, y mantener un nivel adecuado de ciberseguridad.'},
+a56:{t:'Art. 56 · Códigos de buenas prácticas GPAI',n:56,l:0,x:'La Oficina de IA fomenta códigos para ayudar a aplicar las obligaciones GPAI. Adherirse sirve para demostrar cumplimiento mientras no haya normas armonizadas.'},
+a57:{t:'Art. 57 · Espacios de pruebas',n:57,l:1,x:'Los Estados miembros se asegurarán de que sus autoridades competentes establezcan al menos un espacio controlado de pruebas para la IA a escala nacional, que estará operativo a más tardar el 2 de agosto de 2027.'},
+a65c:{t:'Arts. 65 y 66 · Consejo de IA',n:66,l:0,x:'Reúne a los Estados miembros. Asesora y asiste a la Comisión y a los Estados para que el Reglamento se aplique de forma coherente. No sanciona.'},
+a70:{t:'Arts. 70 y 74 · Autoridades nacionales',n:70,l:0,x:'Cada Estado designa al menos una autoridad notificante y una de vigilancia del mercado. Esta última controla los sistemas ya comercializados y puede exigir correcciones o retirarlos.'},
+a73:{t:'Art. 73 · Incidentes graves',n:73,l:0,x:'El proveedor notifica en cuanto establece el vínculo con el sistema y, como máximo, a los 15 días de conocer el incidente. Son 10 días si hay fallecimiento y 2 si es una infracción generalizada o afecta gravemente a infraestructuras críticas.'},
+a751:{t:'Art. 75.1 · Oficina de IA',n:75,l:1,x:'La Oficina de IA tendrá competencia exclusiva […]: a) sistemas de IA basados en modelos de IA de uso general en los que el modelo y el sistema sean desarrollados por el mismo proveedor […] La competencia exclusiva […] se aplicará a los proveedores de dichos sistemas. Únicamente se aplicará a los responsables del despliegue de dichos sistemas cuando sean también el proveedor.'},
+a85:{t:'Art. 85 · Reclamar',n:85,l:0,x:'Toda persona que tenga motivos para pensar que se ha infringido el Reglamento puede presentar una reclamación ante la autoridad de vigilancia del mercado.'},
+a86:{t:'Art. 86 · Derecho a explicación',n:86,l:0,x:'Quien se ve afectado por una decisión basada en un sistema del Anexo III (salvo infraestructuras críticas), con efectos jurídicos o similares, puede pedir al responsable del despliegue explicaciones claras sobre el papel del sistema y los elementos principales de la decisión.'},
+a87:{t:'Art. 87 · Denunciantes',n:87,l:0,x:'La Directiva (UE) 2019/1937 se aplica a la denuncia de infracciones del Reglamento y a la protección de quien denuncia.'},
+a993:{t:'Art. 99.3 · Multas por el art. 5',n:99,l:1,x:'El no respeto de la prohibición de las prácticas de IA a que se refiere el artículo 5 estará sujeto a multas administrativas de hasta 35 000 000 EUR o, si el infractor es una empresa, de hasta el 7 % de su volumen de negocios mundial total correspondiente al ejercicio financiero anterior, si esta cuantía fuese superior.'},
+a994:{t:'Art. 99.4 · Resto de infracciones',n:99,l:1,x:'[…] multas administrativas de hasta 15 000 000 EUR o, si el infractor es una empresa, de hasta el 3 % de su volumen de negocios mundial total […], si esta cuantía fuese superior: […] e) las obligaciones de los responsables del despliegue con arreglo al artículo 26; […] g) las obligaciones de transparencia […] con arreglo al artículo 50.'},
+a995:{t:'Art. 99.5 · Información inexacta',n:99,l:1,x:'La presentación de información inexacta, incompleta o engañosa a organismos notificados o a las autoridades nacionales competentes en respuesta a una solicitud estará sujeta a multas administrativas de hasta 7 500 000 EUR o, si el infractor es una empresa, de hasta el 1 %.'},
+a996:{t:'Art. 99.6 · Pymes',n:99,l:1,x:'En el caso de las pymes, incluidas las empresas emergentes, cada una de las multas a que se refiere el presente artículo podrá ser por el porcentaje o el importe a que se refieren los apartados 3, 4 y 5, según cuál de ellos sea menor.'},
+a996b:{t:'Art. 99.6 bis · SMC',n:99,l:1,x:'En el caso de las pequeñas empresas de mediana capitalización, cada multa a que se refieren los apartados 4 y 5 no excederá de los porcentajes o importes mencionados en dichos apartados, aplicándose el menor de ellos.'},
+a101:{t:'Art. 101 · Multas GPAI',n:101,l:0,x:'La Comisión puede multar a proveedores de modelos de uso general con hasta el 3 % de su volumen de negocios mundial o 15 millones de euros, la cifra que sea mayor.'},
+a1112:{t:'Art. 111.2 · Sistemas anteriores',n:111,l:1,x:'[…] el presente Reglamento se aplicará a los operadores de sistemas de IA de alto riesgo […] que se hayan introducido en el mercado o puesto en servicio antes de la fecha de aplicación del capítulo III […], únicamente si, a partir de esa fecha, dichos sistemas se ven sometidos a cambios significativos en sus diseños. En cualquier caso, los proveedores y los responsables del despliegue de los sistemas de IA de alto riesgo destinados a ser utilizados por las autoridades públicas adoptarán las medidas necesarias […] a más tardar el 2 de agosto de 2030.'},
+a1113:{t:'Art. 111.3 · GPAI anteriores',n:111,l:1,x:'Los proveedores de modelos de IA de uso general que se hayan introducido en el mercado antes del 2 de agosto de 2025 adoptarán las medidas necesarias para cumplir las obligaciones establecidas en el presente Reglamento a más tardar el 2 de agosto de 2027.'},
+a1114:{t:'Art. 111.4 · Marcado en sistemas anteriores',n:111,l:1,x:'Los proveedores de sistemas de IA […] que generen contenido sintético de audio, imagen, vídeo o texto y se hayan introducido en el mercado antes del 2 de agosto de 2026 adoptarán las medidas necesarias para cumplir lo dispuesto en el artículo 50, apartado 2, a más tardar el 2 de diciembre de 2026.'},
+a113:{t:'Art. 113 · Aplicación general',n:113,l:1,x:'El presente Reglamento entrará en vigor a los veinte días de su publicación en el Diario Oficial de la Unión Europea. Será aplicable a partir del 2 de agosto de 2026. […] El presente Reglamento será obligatorio en todos sus elementos y directamente aplicable en cada Estado miembro.'},
+a113a:{t:'Art. 113.a · Capítulos I y II',n:113,l:1,x:'Los capítulos I y II serán aplicables a partir del 2 de febrero de 2025, a excepción del artículo 5, apartado 1, párrafo primero, letras b bis) y b ter), y el artículo 5, apartado 1 bis, y apartado 1 ter, que serán aplicables a partir del 2 de diciembre de 2026.'},
+a113b:{t:'Art. 113.b · GPAI y gobernanza',n:113,l:1,x:'El capítulo III, sección 4, el capítulo V, el capítulo VII y el capítulo XII y el artículo 78 serán aplicables a partir del 2 de agosto de 2025, a excepción del artículo 101.'},
+a113c:{t:'Art. 113.c · Alto riesgo',n:113,l:1,x:'El capítulo III, secciones 1, 2 y 3 […] será aplicable a partir del: i) 2 de diciembre de 2027 en lo que respecta a los sistemas […] de alto riesgo en virtud del artículo 6, apartado 2, y el anexo III, y ii) 2 de agosto de 2028 en lo que respecta a los sistemas […] de alto riesgo en virtud del artículo 6, apartado 1, y al anexo I.'},
+r5:{t:'RGPD, art. 5 · Principios',u:'r',l:0,x:'Entre otros: licitud, lealtad y transparencia; finalidad concreta; y minimización, es decir, datos adecuados, pertinentes y limitados a lo necesario. El responsable debe poder demostrarlo.'},
+r9:{t:'RGPD, art. 9 · Categorías especiales',u:'r',l:0,x:'Prohíbe, salvo excepciones tasadas, tratar datos sobre salud, origen étnico, opiniones políticas, religión, afiliación sindical, vida sexual, datos genéticos y biométricos usados para identificar.'},
+r13:{t:'RGPD, arts. 13 y 14 · Información',u:'r',l:0,x:'Quien trata los datos informa de su identidad, los fines, la base jurídica, los destinatarios, el plazo de conservación y los derechos; también de las decisiones automatizadas y su lógica.'},
+r22:{t:'RGPD, art. 22 · Decisiones automatizadas',u:'r',l:0,x:'Derecho a no ser objeto de una decisión basada únicamente en tratamiento automatizado, incluidos los perfiles, con efectos jurídicos o que afecte de modo similar. Hay excepciones, con garantías como la intervención humana.'},
+r28:{t:'RGPD, art. 28 · Encargado',u:'r',l:0,x:'Si un proveedor trata datos por tu cuenta, hace falta un contrato que fije instrucciones, confidencialidad, seguridad, subencargados, ayuda y devolución o borrado de los datos.'},
+r33:{t:'RGPD, art. 33 · Brechas',u:'r',l:0,x:'Notificar a la autoridad de control sin dilación indebida y, de ser posible, en 72 horas desde que se conoce la brecha, salvo que sea improbable que entrañe riesgo para las personas.'},
+r35:{t:'RGPD, art. 35 · EIPD',u:'r',l:0,x:'Evaluación previa cuando sea probable que el tratamiento entrañe un alto riesgo para los derechos y libertades, en especial con nuevas tecnologías. La hace el responsable y pide asesoramiento al DPO si lo tiene.'},
+r37:{t:'RGPD, art. 37 · Delegado de protección de datos',u:'r',l:0,x:'Obligatorio para autoridades públicas, y cuando la actividad principal exige observación habitual y sistemática a gran escala o tratar a gran escala categorías especiales. La LOPDGDD (art. 34) añade una lista de entidades.'},
+et:{t:'Estatuto de los Trabajadores, art. 64.4.d',u:'e',l:0,x:'El comité de empresa tiene derecho a ser informado de los parámetros, reglas e instrucciones en los que se basan los algoritmos o sistemas de IA que afectan a decisiones con incidencia en las condiciones de trabajo, el acceso y el mantenimiento del empleo, incluidos los perfiles.'},
+gui:{t:'Guías y estándares: no son ley',l:0,x:'Aquí no hay un artículo que aplicar. Las guías de la AESIA, de la Comisión o de la AEPD orientan; las normas ISO/IEC y el NIST AI RMF son voluntarios. Ayudan a demostrar diligencia, pero solo obliga la norma.'},
+maq:{t:'Maquinaria tras el Ómnibus',n:6,l:0,x:'El Reglamento (UE) 2026/1744 sacó los productos de maquinaria del régimen directo de alto riesgo. Los requisitos de IA llegan por la vía del Reglamento (UE) 2023/1230, de máquinas.'},
+sch:{t:'TJUE, C-634/21 (SCHUFA), 7 dic 2023',u:'s',l:0,x:'La generación automatizada de un valor de probabilidad de impago es ya una decisión automatizada si el tercero que lo recibe basa en él, de forma determinante, su decisión de contratar o no.'},
+esp:{t:'Real Decreto 806/2026 (BOE de 6 oct 2026)',l:0,x:'Disolvió el Congreso y el Senado y convocó elecciones. Con ello caducaron los proyectos de ley en tramitación, entre ellos el 121/000096, sobre buen uso y gobernanza de la IA.'},
+met:{t:'Método de tu guía de implantación',l:0,x:'Esta respuesta no sale de un artículo, sino de tu propia metodología: cribado, decisión graduada, nunca clasificar a la baja si faltan datos y conclusiones preliminares, pendientes de revisión profesional.'}
+};
+
+/* clave | leyes | por qué la correcta | por qué no la 2ª, 3ª y 4ª opción (en el orden de a[]) */
+const PQ=String.raw`
+0-0|a113|Todas estas normas se citan por año y número. El AI Act es un reglamento de 2024 con el número 1689. Al ser reglamento, se aplica directamente, sin ley española que lo adapte.|Es el RGPD: protege datos personales, haya IA o no.|Es NIS2: ciberseguridad de sectores importantes. Al ser directiva, necesita una ley nacional.|Es la Ley de Servicios Digitales: regula plataformas y buscadores.
+0-1|a62,an3|Piensa en los medicamentos: una tirita y un anticoagulante no pasan los mismos controles. Aquí igual: cuanto más daño puede hacer un uso, más se exige.|Trataría igual un filtro de spam que un sistema que decide un despido.|Prohibir es solo la cúspide. La mayoría de usos se permite, con más o menos deberes.|Los códigos voluntarios existen, pero son un complemento.
+0-2|a2|La norma mira dónde está el efecto, no la sede. Si no fuera así, bastaría con mudarse fuera de la UE para esquivarla. El RGPD usa la misma lógica.|La sede no es el criterio, sino el mercado y dónde se usan los resultados.|El número de empleados no decide si la norma se aplica.|Da igual dónde se programó; cuenta dónde se ofrece o produce efectos.
+0-3|a2x,d4|La definición de responsable del despliegue excluye el uso personal no profesional. Organizar tus vacaciones es como usar tu coche para ir a la playa: no eres una empresa de transporte.|Una empresa actúa en su actividad profesional. Tú, en tu vida privada.|No hay un régimen reducido para particulares: directamente están fuera.|Lo que cuenta es para qué la usas, no si pagas.
+0-4|d1|La palabra clave es «infiere». El programa clásico sigue la receta que escribió una persona; el sistema de IA deduce la receta a partir de los datos.|Hay IA que funciona en un móvil sin conexión, y mucho software sin IA en la nube.|Guardar datos lo hace cualquier programa de gestión.|Un chat puede ser un menú de botones con respuestas fijas, sin nada de IA.
+0-5|d1|Alguien escribió cada fórmula y siempre da lo mismo con los mismos datos. No deduce nada: calcula.|Automatizar no es inferir. Una calculadora automatiza y no es IA.|El volumen de datos no convierte una fórmula en IA.|Conectarse a internet no cambia cómo se obtiene el resultado.
+0-6|a113|«Ómnibus» es el apodo de una norma que retoca varias a la vez. Esta aplazó el alto riesgo, añadió dos prohibiciones y aligeró cargas a pymes. El AI Act sigue vivo, con cambios.|No es española: es un reglamento de la UE, el 2026/1744.|Es una norma vinculante, no una guía.|Modifica, no deroga. Casi todo el AI Act continúa igual.
+0-7|a113c|Se aplazó porque las normas técnicas para cumplir no estaban listas. Truco: Anexo III, diciembre de 2027; Anexo I, agosto de 2028.|Era la fecha original, antes del Ómnibus.|Es la fecha de las prohibiciones y la alfabetización.|Es el límite para sistemas antiguos destinados a autoridades públicas (art. 111.2).
+0-8|a2x|La defensa y la seguridad nacional son competencia de cada Estado. Ojo con «exclusivamente»: si el mismo sistema se usa también para fines civiles, ese uso sí entra.|No llega a clasificarse: está fuera del ámbito.|El tamaño de quien lo usa es irrelevante aquí.|Que haya datos personales activa el RGPD, no el AI Act.
+0-9|a2x|El Reglamento regula productos que llegan a las personas, no la ciencia. En cuanto el modelo sale del laboratorio y se comercializa, entra.|Eso ahogaría la investigación, justo lo que se quiso evitar.|El registro es para ciertos sistemas que van al mercado.|Vale también para laboratorios privados: importa el fin, no quién paga.
+0-10|a113|Hay que separar «entrar en vigor» (la norma existe) de «aplicarse» (ya obliga). Existe desde agosto de 2024; con carácter general obliga desde agosto de 2026.|Es la entrada en vigor, no la aplicación.|Solo para los capítulos I y II, con las prohibiciones.|Solo para el alto riesgo del Anexo III.
+0-11|d1|Busca siempre quién puso la regla. Si la escribió una persona y el programa solo la ejecuta, no hay inferencia.|Aprende tus gustos a partir de los clics: infiere.|Genera texto nuevo a partir de patrones aprendidos: es el ejemplo típico de IA.|Se entrenó con imágenes para reconocer caras: infiere.
+0-12|a62,a501|Imagina una pirámide. Arriba, lo prohibido; debajo, el alto riesgo, permitido con muchos requisitos; luego, la transparencia; y en la base, casi todo lo demás.|Faltan los niveles intermedios, que son los más importantes para una empresa.|No hay certificación obligatoria para todos: un filtro de spam no la necesita.|Un nivel único contradice la idea de proporcionalidad.
+0-13|d4|Desplegar es usar bajo tu autoridad en una actividad profesional. Un despacho que usa un asistente de IA por dentro ya tiene un rol, aunque no venda nada.|Confunde proveedor con el único obligado. Quien usa también tiene deberes.|No hay umbral de plantilla.|Si lo desarrolló ella será además proveedora, pero para desplegar basta con usarlo.
+0-14|a2x|Probar en el laboratorio no afecta a nadie. Probar en la calle o con clientes reales, sí: por eso esa prueba no queda exenta.|Es la regla general, pero la prueba real es justo su excepción.|La duración no cambia que haya personas reales expuestas.|La participación de una universidad no crea una exención.
+0-15|a113c|El Anexo III se define por el uso: empleo, educación, solvencia… Para todos esos usos la fecha es la misma, también para los sistemas nuevos.|Era la fecha original; el Ómnibus la movió.|Es la fecha del art. 5, que es otra cosa: usos prohibidos.|Es la del Anexo I, productos regulados.
+0-16|a113c,a61|El Anexo I se define por el producto: un ascensor o un producto sanitario con IA. Tiene más plazo porque debe encajar con la normativa propia de cada producto.|Es la fecha del Anexo III, los usos de alto riesgo.|Es la aplicación general, no la de alto riesgo.|Es la fecha de las prohibiciones.
+0-17|a4|Son IA, pero con poco riesgo. Quien los ofrece o usa profesionalmente solo tiene deberes básicos, como que su gente sepa lo que maneja.|Usar aprendizaje automático no eleva el riesgo: lo eleva el uso.|Sí están dentro, en el nivel más bajo.|El etiquetado del art. 50 es para interactuar con personas o para contenido sintético.
+0-18|d1|La guía recuerda que no todo lo automático es IA. Si solo hay reglas escritas por personas, puede quedar fuera. Conviene dejar por escrito por qué lo crees.|Primero hay que ver si es IA. Si no lo es, no se clasifica.|Un modelo de uso general se entrena con muchísimos datos: lo contrario de unas reglas fijas.|La AESIA no autoriza algoritmos uno a uno.
+0-19|a113c|Es la única pieza grande que falta. Sirve para planificar: hoy ya obligan las prohibiciones, la transparencia y la alfabetización; en 2027 llegará el alto riesgo.|Se aplican desde febrero de 2025, y las dos nuevas desde diciembre de 2026.|Se aplica desde agosto de 2026.|Se aplican desde agosto de 2025.
+1-0|a5c|Reúne los dos ingredientes: puntuar por conducta social y tratar mal por esa nota en algo que no viene a cuento. Por ejemplo, negar un servicio por lo que publicas en redes.|Es riesgo limitado: basta con avisar de que es una IA.|Clasifica correos, no personas.|Sugerir películas no perjudica a nadie.
+1-1|a5f|En el trabajo hay desequilibrio de poder: el agente no puede negarse de verdad, y leer emociones es poco fiable. Por eso se prohíbe y no solo se regula.|Avisar no legaliza una práctica prohibida.|El alto riesgo está permitido con requisitos; esto no se permite.|La EIPD sirve para tratamientos legales con riesgo, no para salvar una prohibición.
+1-2|a5e|El problema es la extracción masiva y sin objetivo: nadie podría salir a la calle sin acabar en una base de datos facial.|Que una foto sea visible no significa que puedas usarla para identificar caras.|Un aviso no basta: está prohibido.|No es alto riesgo permitido, es una línea roja.
+1-3|a5g|Se deduce algo íntimo de un rasgo físico. Es pseudociencia y abre la puerta a la discriminación.|No se arregla con transparencia.|El alto riesgo cubre otra categorización biométrica, no la que infiere estos datos.|El consentimiento no levanta esta prohibición.
+1-4|a993|Es el tope más alto porque castiga lo más grave. Regla: 35 y 7 para lo prohibido; 15 y 3 para el resto; 7,5 y 1 por informar mal.|Es el tope para otras obligaciones, como la transparencia.|Es el de dar información inexacta a las autoridades.|No hay un máximo fijo igual para todos.
+1-5|a996|Una multa de 35 millones cerraría una gestoría; el 7 % de su facturación, no. Por eso en pymes se toma la cifra más baja.|Es la regla de las grandes empresas.|Se compara con el importe fijo y se toma el menor.|Tienen un tope más bajo, no una exención.
+1-6|a113a|Lo más dañino se cortó primero, solo seis meses después de entrar en vigor la norma.|Es la aplicación general.|Es el alto riesgo del Anexo III.|Es la entrada en vigor: la norma existía, pero aún no se aplicaba.
+1-7|a5bb,a51b|Responde a las aplicaciones que «desnudan» fotos de personas reales. La clave es que la persona sea identificable y no haya consentido.|Un chatbot de atención es legal: solo debe avisar.|Generar texto no está prohibido.|Usar IA en un despacho es legal, con condiciones.
+1-8|a5d|Nadie debe ser tratado como sospechoso por cómo es, sino por lo que ha hecho. Si el sistema apoya a una persona que ya trabaja con hechos objetivos, no se prohíbe.|Registrarlo no legaliza una práctica prohibida.|Avisar tampoco.|Afecta a la presunción de inocencia: es lo contrario de riesgo mínimo.
+1-9|a5f|Los centros educativos están nombrados expresamente. Los menores son especialmente vulnerables y no pueden negarse con libertad.|Vigilar emociones de menores no es inocuo.|Avisar a las familias no levanta la prohibición.|El consentimiento de los padres tampoco. La única salida es un motivo médico o de seguridad.
+1-10|a5g|La afiliación sindical está en la lista cerrada de lo que no se puede deducir con biometría. Además, el RGPD la protege como categoría especial.|Un aviso no basta.|No es alto riesgo permitido: está prohibido.|El consentimiento de un empleado rara vez es libre, y aquí ni siquiera serviría.
+1-11|a5a|Hacen falta dos cosas: una técnica que esquiva tu voluntad y un perjuicio considerable. La publicidad persuasiva normal no llega ahí.|La libertad comercial termina donde se anula la decisión de la persona.|Avisar no compensa una manipulación dañina.|No es alto riesgo, sino práctica prohibida.
+1-12|a5b|Lo grave es apuntar a la debilidad. No se prohíbe vender a mayores, sino aprovechar su vulnerabilidad para torcer su decisión y perjudicarlos.|Un aviso legal no arregla que se explote una vulnerabilidad.|Hay un perjuicio considerable probable: no es mínimo.|No se registra: se prohíbe.
+1-13|a113a|El Ómnibus dio unos meses para que los proveedores pusieran filtros. El plazo acabó el 2 dic 2026: ya obliga.|Es la fecha de las prohibiciones originales.|Es la aplicación general.|Es la del alto riesgo del Anexo III.
+1-14|a5h,an3|La prohibición del tiempo real tiene apellido: fines policiales. Un comercio no entra ahí, pero sí en la biometría del Anexo III y, sobre todo, en el RGPD, que casi nunca lo permitirá.|Un cartel no da base legal para tratar caras.|Que el local sea privado no rebaja el riesgo.|El art. 5 no lo prohíbe por esta letra, aunque el RGPD lo ponga muy difícil.
+1-15|a51b|No vale mirar a otro lado. Si es fácil prever el abuso y no pones barreras razonables, respondes, aunque no fuera tu intención.|También cuenta lo previsible, no solo lo anunciado.|El usuario responde de lo suyo, pero el proveedor también.|Al revés: tener filtros eficaces y corregir abusos es lo que evita la prohibición.
+1-16|a996b,a993|Trampa habitual. El Ómnibus dio a las SMC la regla del importe menor, pero solo en los apartados 4 y 5. El art. 5 se sanciona en el apartado 3, que quedó fuera.|Eso vale para pymes, no para SMC en prácticas prohibidas.|No existe ninguna regla de la mitad.|Nadie está exento por prácticas prohibidas.
+1-17|a53a,a5h|Es vigilancia muy invasiva, así que decide alguien ajeno a la policía. En una urgencia se puede empezar, pero hay que pedir la autorización en 24 horas; si se niega, se para y se borra todo.|Un ayuntamiento no es autoridad judicial ni independiente a estos efectos.|Informar no sustituye a la autorización.|La seguridad nacional está fuera; la actividad policial, no.
+2-0|d4|Pregúntate quién manda sobre el uso. La gestoría decide cuándo y para qué lo usa, pero no lo creó ni lo vende.|El modelo lo desarrolla y comercializa OpenAI.|Importar es introducir en el mercado de la UE un sistema con marca de fuera.|Distribuir es suministrarlo a otros.
+2-1|d3|Dos rasgos: lo desarrolla o lo encarga, y lo saca con su nombre. Como una marca blanca: responde quien firma el producto, aunque lo fabrique otro.|Es el responsable del despliegue.|Se parece más a un distribuidor.|El uso personal queda fuera.
+2-2|d3|El modelo es el motor; la app, el coche. El motor lo hizo otro, pero el coche lleva tu marca y tú respondes por él.|No solo lo usa: lo ofrece a clientes como producto propio.|El distribuidor revende el sistema de otro sin hacerlo suyo.|Conectar un servicio y venderlo con tu marca crea un sistema nuevo.
+2-3|d6|Es la puerta de entrada: si el fabricante está fuera, alguien dentro de la UE debe comprobar que todo está en regla.|Vender no basta: importa que la marca sea de fuera de la UE y que lo introduzcas tú.|Traducir no es un rol de esta norma.|Auditar tampoco.
+2-4|d7|Está en medio de la cadena: ni lo creó ni lo trajo de fuera, pero lo hace llegar a otros. Como un mayorista.|Es el proveedor.|Es el responsable del despliegue.|Es la autoridad.
+2-5|a251|Quien pone su nombre asume la responsabilidad ante el mercado. Es uno de los tres caminos para convertirse en proveedor sin haber programado nada.|Al venderlo con su marca deja de ser un simple usuario.|Ser despacho no exime de nada.|No es papeleo: cambia todo el paquete de obligaciones.
+2-6|a251|Es como preguntar si eres el fabricante del coche o el conductor. Los dos tienen deberes, pero muy distintos. Equivocarse aquí invalida el resto del análisis.|El proveedor carga con muchas más que quien despliega.|El tamaño modula algunas cargas, no define el rol.|El sector ayuda a ver el riesgo, no el rol.
+2-7|d3,d4|Microsoft lo desarrolla y lo ofrece con su marca. El despacho decide usarlo en su trabajo.|Decidir cómo se usa es precisamente desplegar, no proveer.|Los clientes son personas cuyos datos se tratan: importan para el RGPD.|Siempre hay un proveedor, aunque el uso sea interno.
+2-8|d4,an3|El rol sale de cómo se usa (sistema de otro, bajo su autoridad) y el riesgo, de para qué (seleccionar personal). Son dos preguntas distintas.|Ponerlo en marcha para uso propio no la hace proveedora: no lo desarrolló ni le puso su marca.|Comprar no es importar.|Su equipo no es un cliente: no lo suministra a terceros.
+2-9|a22|Las autoridades necesitan a alguien a quien dirigirse dentro de la UE. Es lo mismo que pasa con los productos sanitarios.|La norma le aplica si ofrece aquí el sistema.|Un registro fuera no sirve a las autoridades europeas.|No hay permisos cliente a cliente.
+2-10|a23|El importador es un control de aduana: antes de dejar pasar, mira los papeles del fabricante.|El precio o la licencia no son la comprobación exigida.|El proveedor puede estar fuera de la UE: por eso existe el importador.|El número de usuarios no prueba conformidad.
+2-11|a251,d23|Si cambias algo esencial, el sistema ya no es el que evaluó el fabricante. Alguien debe volver a responder por él, y eres tú.|Deja de ser mera usuaria al alterar lo evaluado.|Al contrario: asume más obligaciones.|El original solo responde de lo que él puso en el mercado.
+2-12|a252|El nuevo proveedor no puede cumplir a ciegas: necesita documentación, límites conocidos y acceso para hacer pruebas.|Se libera del rol, pero no del deber de cooperar.|Cada uno responde de sus infracciones.|La norma no pide retirarlo por ese motivo.
+2-13|d3,d4|El rol se define sistema por sistema. Una consultora puede usar Copilot (despliega) y vender su propio asistente (provee).|No hay un rol por empresa, sino por sistema.|Vale para cualquier tamaño.|El rol no se autoriza: resulta de los hechos.
+2-14|a23|Diez años es el plazo típico de la normativa europea de productos: los daños pueden aparecer mucho después. Coincide con la declaración de conformidad.|Seis meses es el mínimo para los registros de uso (art. 26.6).|No es un plazo de esta norma para esos documentos.|Tampoco.
+2-15|a251|Al poner tu marca dices al mercado «esto es mío». La norma te toma la palabra.|Distribuir es mantener la marca del otro.|Importar exige traer un sistema con marca de fuera de la UE.|Cambiar la etiqueta es justo lo que cambia el rol.
+2-16|a252|No puede haber dos responsables del mismo sistema modificado. El nuevo toma el relevo y el inicial coopera.|Dejaría sin sentido el cambio de rol.|Importador es otra figura.|No es un avalista de multas ajenas.
+2-17|d6,d7|Mira el origen. Si la marca es de fuera de la UE y tú la introduces, eres importador. Si el sistema ya está en el mercado y lo revendes, distribuidor.|Quien desarrolla o pone su marca es proveedor.|No depende de ser público o privado.|Sí la hay: el importador debe comprobar más cosas antes de comercializar.
+2-18|a252|Es una salida pensada para quien vende herramientas generales. Si avisó con claridad, no carga con lo que otro haga saltándose el aviso.|Sería así si no hubiera avisado.|El tamaño del cliente no importa.|No depende de que haya una multa.
+2-19|a254|Si tu sistema depende de una pieza ajena, necesitas por contrato la información para demostrar que cumple. Desde el Ómnibus, incumplirlo se sanciona.|El seguro puede convenir, pero no es lo que exige.|No hace falta comprar derechos.|Un «todo cumple» por correo no aporta información ni acceso.
+3-0|an3,a62|El empleo está en la lista porque una nota automática puede cerrar la puerta a un trabajo sin que sepas por qué.|Decide sobre el futuro laboral de personas: no es mínimo.|Está permitido, con requisitos.|Es de los ejemplos más claros dentro de la norma.
+3-1|a113c|Truco: producto, plazo largo. El Anexo I va con productos regulados y es lo último en llegar.|Es la fecha del Anexo III.|Es la aplicación general.|Es la de las prohibiciones.
+3-2|an3,a62|El riesgo no está en la herramienta, sino en para qué la usas. El mismo ChatGPT usado para puntuar candidatos sí apuntaría a alto riesgo.|El efecto legal del documento no es el criterio.|No depende de quién lo usa.|Ni de la extensión del texto.
+3-3|a63p|Perfilar es evaluar aspectos personales de alguien de forma automatizada. La norma lo considera siempre delicado y cierra la puerta trasera.|No hay excepción por uso ocasional.|El consentimiento no cambia la clasificación.|Tampoco el tamaño.
+3-4|a266|Los registros son la caja negra del avión: sin ellos no se puede reconstruir qué falló. Seis meses es el mínimo; puede hacer falta más.|Con siete días la mayoría de quejas llegaría tarde.|El mínimo legal es seis veces mayor.|Es una obligación expresa.
+3-5|a267,et|La plantilla debe saberlo antes, no enterarse después. En España se suma el derecho del comité a conocer los parámetros del algoritmo.|La organización del trabajo tiene límites cuando afecta a derechos.|No hay autorización previa de la AESIA por cada sistema.|Esperar a la inspección es incumplir.
+3-6|a262|Supervisar es poder decir «no» a la máquina: hace falta saber, haberse formado y tener autoridad para pararla. Sin eso es solo una firma.|Sin formación ni autoridad la supervisión es ficticia.|Nadie se vigila bien a sí mismo.|El proveedor diseña el sistema para poder supervisarlo; quien lo usa pone a la persona.
+3-7|a271|Se exige donde el ciudadano no puede elegir (servicios públicos) o donde le va mucho en ello (crédito, seguro de vida o salud).|No es general: la mayoría de pymes no tendrá que hacerla.|Es un deber de quien despliega, no del proveedor.|Es obligatoria para quienes nombra el artículo.
+3-8|an3|Admitir a un alumno o corregir un examen decanta vidas. Por eso la educación está en la lista.|Corregir ortografía no decide nada sobre nadie.|Recomendar música es riesgo mínimo.|El antispam también.
+3-9|an3|Ocho áreas. Para recordarlas: cuerpo (biometría), infraestructuras, escuela, trabajo, servicios esenciales, policía, frontera y justicia.|Se queda corto.|No llega a tantas.|Tampoco.
+3-10|an3|La lista va más allá de contratar: también incluye ascensos, despidos, reparto de tareas según la persona y evaluación del rendimiento.|Mejora un texto, no juzga a nadie.|Resumir no es evaluar, salvo que se use para medir a los asistentes.|Traducir no afecta a condiciones laborales.
+3-11|a63|Si el sistema solo ordena archivos o detecta duplicados, no pesa en la decisión. Ese es el espíritu de la excepción: que no influya de verdad.|El tamaño no exime.|Gratis o de pago, el efecto es el mismo.|La fama del fabricante no es un criterio.
+3-12|an3|Sin crédito puede no haber casa ni negocio: por eso se considera un servicio esencial. Se exceptúa la IA que solo detecta fraude.|Afecta de lleno a la vida de las personas.|Está permitido, con requisitos.|La transparencia sola se queda corta.
+3-13|a2611|Nadie puede defenderse de algo que no sabe que existe. Avisar es el primer paso para pedir una explicación o reclamar.|La norma quiere lo contrario del secreto.|El secreto empresarial no tapa el uso del sistema.|El proveedor ya lo sabe: quien lo necesita es la persona.
+3-14|a265|Primero el proveedor, porque es quien puede arreglarlo para todos los clientes. Después, el resto de la cadena y la autoridad.|La autoridad también se informa, pero no es la primera ni la única.|No es un canal previsto y puede empeorar las cosas.|La norma dice «inmediatamente».
+3-15|a86|Explicar no es enseñar el código, sino decir con claridad qué papel tuvo la IA y qué pesó en tu caso.|Puede servir para impugnar, pero no la anula sola.|Una indemnización se reclama por otras vías.|El código no le sirve a la mayoría y puede ser secreto empresarial.
+3-16|a47|Es el mismo símbolo que ves en un juguete: el fabricante declara que ha seguido el procedimiento y responde por ello.|No es un sello de la AESIA.|Una ISO es otra cosa, voluntaria.|El alto riesgo siempre exige poder supervisarlo.
+3-17|a64,a49|La norma permite que el proveedor se autoexcluya, pero dejando rastro: por escrito y en la base de datos de la UE. Pídele siempre ese documento.|Sin constancia nadie podría comprobarlo.|No hay autorización previa.|Una frase en las condiciones de uso no basta.
+3-18|a73|Hay una escala según la gravedad: 15 días en general, 10 si alguien muere, 2 si es masivo o afecta a infraestructuras críticas.|Demasiado tarde para evitar más daños.|No hay un informe anual que lo sustituya.|El plazo existe y está escalonado.
+3-19|a271c|Responde a preguntas de sentido común: para qué se usa, a quién afecta, qué puede salir mal, quién vigila y qué haremos si falla.|Es información de compra, no de impacto.|Las cuentas no dicen nada sobre derechos.|Interesa a quién afecta, no quién teclea.
+3-20|a274|Evita hacer dos veces lo mismo. La EIPD mira los datos; la FRIA, todos los derechos. Donde coinciden, se reaprovecha.|No sustituye: la FRIA abarca más.|Las dos siguen vivas.|El Ómnibus quiso evitar justamente eso.
+3-21|a43|El propio proveedor comprueba y documenta, y responde de ello. Parecido a una autoliquidación de impuestos: la haces tú, pero pueden revisarla.|Eso queda para parte de la biometría y ciertos productos.|Se hace antes de vender, no después de una queja.|La Comisión no autoriza sistemas uno a uno.
+3-22|a43|La biometría es muy sensible. Sin normas técnicas en las que apoyarse, tiene que mirar un tercero independiente.|Solo podría si aplicase por completo normas armonizadas o especificaciones comunes.|Una declaración sin evaluación no vale nada.|Un ministerio no hace esa función.
+3-23|a40|Es un atajo de prueba: si sigues la norma, se presume que cumples lo que esa norma cubre. Aun así, haces la evaluación y la documentas.|Presumir no es eximir.|Tiene mucho: invierte la carga de la prueba.|Más bien al contrario: en biometría permite elegir el control interno.
+3-24|a40,gui|La presunción solo la dan las normas armonizadas publicadas en el Diario Oficial de la UE. Una ISO demuestra orden interno, y eso ayuda, pero no tiene ese efecto.|El marcado CE sale de otro procedimiento.|El tamaño no cambia el valor de la ISO.|Que la entidad esté acreditada da calidad al certificado, no presunción legal.
+3-25|a47|Los problemas de un producto pueden aparecer años después. Diez años es el plazo habitual en la normativa europea de productos.|Muy corto para investigar un daño tardío.|El plazo no depende de que alguien la pida.|Tampoco del contrato.
+3-26|a43,d23|La evaluación era una foto del sistema original. Si cambias lo esencial, la foto ya no sirve y hay que repetirla.|La ficha comercial no prueba nada.|Avisar está bien, pero no evalúa.|Que aprenda solo no exime: solo se salvan los cambios previstos y documentados.
+3-27|a43|Si el fabricante ya dijo «aprenderá así y dentro de estos límites», ese cambio ya estaba evaluado. La clave es la previsión por escrito.|Quien lo usa no puede decidir eso.|No hay un porcentaje mágico: un cambio pequeño puede ser esencial.|La norma prevé expresamente esta excepción.
+3-28|d35|Identificar pregunta «¿quién eres?» y busca entre muchos. Verificar pregunta «¿eres quien dices?» y compara con uno, como al desbloquear tu móvil.|Las dos pueden usar cara, huella o voz.|Se tratan muy distinto: verificar queda fuera del Anexo III.|Ni una está siempre prohibida ni la otra es de alto riesgo.
+3-29|an3,d35|Las cámaras buscan a cada persona entre toda la plantilla y sin que haga nada: eso es identificar a distancia. Una alternativa mucho menos invasiva es una tarjeta.|Uno a uno sería acercar la tarjeta y comparar solo con esa ficha.|El art. 5 prohíbe el tiempo real con fines policiales.|El consentimiento laboral rara vez es libre y no rebaja el riesgo.
+3-30|a61b|Pregúntate qué pasa si falla. Si solo gastas más luz, no es seguridad. Si puede caerse la cabina, sí.|No todo lo que va dentro de un producto protege a las personas.|Un sistema de IA que controla los frenos sí lo sería.|La altura del edificio no cuenta.
+3-31|maq|Había dos normas pidiendo cosas parecidas a los mismos fabricantes. El Ómnibus dejó una sola puerta: la de máquinas.|No se prohíbe: cambia de norma.|El Anexo III va por usos, no por máquinas.|Sigue regulada, por otra vía.
+3-32|a1112|La norma no mira atrás: respeta lo ya instalado hasta que se rediseña. Cuidado: una actualización importante puede activar todo el régimen.|No es automático para sistemas privados anteriores.|Un cambio significativo sí lo activa.|No hay plazo de caducidad por años de uso.
+3-33|a264|Un sistema bueno con datos malos decide mal. Si filtras candidatos de toda España, no puedes alimentarlo solo con los de una provincia.|Anonimizar puede convenir, pero no es lo que pide este apartado.|Publicarlos vulneraría la privacidad.|El organismo notificado no revisa tus datos de uso.
+4-0|a501|Tienes derecho a saber si hablas con una persona. Técnicamente, el deber de diseño es del proveedor; la tienda debe asegurarse de que el aviso se ve.|Riesgo limitado no es «sin deberes»: este es su deber.|Es legal.|No hay registro previo para un chatbot normal.
+4-1|a502|Solo quien construye la herramienta puede incrustar la marca en origen, igual que la filigrana de un billete la pone la fábrica.|Quien recibe el contenido es a quien se protege.|Llegarían tarde: el contenido ya circula.|La AESIA supervisa, no marca.
+4-2|a1114|Rediseñar un sistema en marcha lleva tiempo, así que se dio un margen a los que ya existían. Hoy ese margen ha terminado.|Solo los generativos tienen que marcar.|Los nuevos debían nacer ya cumpliendo.|El alto riesgo tiene otro calendario.
+4-3|a504,d60|Es una ultrafalsificación de manual: realista y capaz de engañar. Quien la publica debe decirlo.|Que sea creativo solo suaviza la forma de avisar, y solo si es evidente que es ficción.|No obliga a borrar, sino a revelar. Aparte quedan los derechos de imagen.|La Comisión no da permisos de publicación.
+4-4|a504t|Si un periodista lo revisa y el medio responde de lo publicado, ya hay una persona detrás, como en cualquier artículo.|Hay una excepción, precisamente esta.|La longitud no importa.|El precio tampoco.
+4-5|a113|El art. 50 no tiene fecha propia, así que sigue la regla general. El Ómnibus solo dio margen al marcado de sistemas anteriores.|Es el alto riesgo del Anexo III.|Son las prohibiciones.|Es el Anexo I.
+4-6|a994|La transparencia está en la lista del apartado 4, el escalón intermedio. En una pyme se toma la cifra menor.|Es solo para las prácticas prohibidas.|Es por dar información inexacta a la autoridad.|Está nombrada expresamente en la letra g).
+4-7|a503,a5f|El motivo médico lo saca de la prohibición, pero no del deber de informar. Permitido no significa oculto.|El secreto médico protege al paciente, no el uso de la IA.|Ocultarlo es justo lo que se quiere evitar.|El proveedor no es el expuesto.
+4-8|a501|Nombre y foto humanos hacen más difícil notar que es una máquina, así que menos aún puede alegar que era evidente.|El marketing no está por encima del deber de informar.|El art. 5 exige manipulación con perjuicio considerable; aquí basta el art. 50.|La FRIA es para ciertos sistemas de alto riesgo.
+4-9|a501|Se mide con una persona normal, atenta y razonablemente informada. Un robot de juguete que habla no necesita cartel. Ante la duda, avisa: es barato.|El precio no hace evidente nada.|El tamaño de la empresa tampoco.|El deber es informar antes, sin esperar a que pregunten.
+4-10|a504,d60|La voz también cuenta: la definición habla de imagen, audio o vídeo. Además harían falta los derechos sobre la voz del famoso.|La publicidad no está exenta.|No existe ese permiso.|Que suene bien es lo que aumenta el engaño.
+4-11|a504|No hay que arruinar una película con un rótulo permanente: basta un aviso proporcionado, por ejemplo en los créditos.|El deber se suaviza, no desaparece.|Es legal.|No hay autorización previa.
+4-12|a505|El aviso sirve si llega antes de que confíes. Al final o en letra pequeña ya no protege.|Un mes después el daño está hecho.|No depende de que lo pida.|Ni de que haya contrato.
+4-13|a504t|Responde quien decide publicarlo, porque es quien conoce el contexto y llega al público.|El proveedor marca el contenido en origen, pero no sabe qué publicará cada cliente.|La AESIA vigila, no avisa por ti.|Es a quien se protege.
+4-14|a502|Ajustar el brillo no cambia lo que la foto cuenta. Añadir a una persona que no estaba, sí.|Convertiría en «sintética» casi cualquier foto de móvil.|Lo que importa es cuánto se altera, no quién sale.|No hay ninguna prohibición de publicar.
+4-15|a504t|La información pública influye en cómo votamos o nos cuidamos: el lector debe saber de dónde sale.|El artículo menciona expresamente el texto.|No hay permisos previos.|No exige decir el modelo ni la versión.
+4-16|a1114|El margen fue de cuatro meses: de agosto a diciembre de 2026.|Es la fecha de las prohibiciones.|Es el límite de los modelos de uso general anteriores.|Era lo previsto antes del Ómnibus.
+4-17|a113,a1114|Quien lanza algo nuevo ya conoce la regla y puede diseñarlo bien desde el primer día.|Ese margen era solo para los que ya estaban en el mercado.|El Anexo III es alto riesgo, otro tema.|El deber del proveedor no desaparece porque los clientes sean empresas.
+4-18|a507,gui|Funciona como una receta aprobada: seguirla ayuda a demostrar que cumples, pero puedes cumplir de otra manera. La obligación está en la ley.|Es voluntario para todos.|Se publicó en junio de 2026.|No hay un grupo al que obligue.
+4-19|a502|El marcado técnico es cosa de la fábrica. A la pyme le tocaría avisar si la imagen pudiera engañar sobre algo real.|No tiene que manipular archivos.|La red puede detectar la marca, pero no es la obligada aquí.|El cliente es quien se beneficia.
+5-0|a113b|Los modelos de uso general son la base de casi todo lo demás, así que se regularon pronto, un año antes que el resto.|Es la fecha de las prohibiciones.|Es la del Anexo III.|Es la del Anexo I.
+5-1|a53|Solo quien entrena el modelo conoce sus datos, su capacidad y sus límites. Quien lo usa no puede documentar lo que no sabe.|La pyme tiene deberes como usuaria profesional, no como creadora.|Los particulares quedan fuera.|No figuran entre los obligados de este capítulo.
+5-2|d63,d4|Usar electricidad no te convierte en compañía eléctrica. La pyme despliega un sistema; el modelo es de OpenAI.|Usarlo no es ponerlo en el mercado.|La plantilla no influye.|Pagar una suscripción te hace cliente.
+5-3|a51|Es una medida indirecta: a más cálculo, más capacidad y más alcance de un fallo. Es una presunción que el proveedor puede discutir.|El número de usuarios puede tenerse en cuenta, pero no con esa cifra ni así.|La facturación no mide el riesgo del modelo.|Los idiomas tampoco.
+5-4|a53|Permite a autores y a otros interesados saber de qué se alimentó el modelo y defender sus derechos.|No se exige abrir el código.|Los clientes son información comercial.|Las cuentas no tienen que ver.
+5-5|a751,a56|Son pocos modelos y muy globales: 27 autoridades por separado no podrían con ellos.|No tienen esa función.|La AEPD se ocupa de los datos personales, en España.|Nadie se supervisa a sí mismo.
+5-6|a56,gui|Quien se adhiere tiene un camino claro para demostrar que cumple. Quien no, debe demostrarlo por su cuenta.|Lo que se sanciona es incumplir el Reglamento, no el código.|Es un código, no un reglamento.|No hay ninguna sentencia.
+5-7|a53|Debe tener reglas propias y respetar a quien ha dicho que no quiere que usen su obra para entrenar.|El Reglamento lo menciona expresamente.|La norma europea permite la minería de textos si el autor no se ha opuesto.|Un aviso no es una política que se cumple.
+5-8|a51|Dos semanas: la Comisión tiene que conocer pronto los modelos que pueden afectar a millones de personas.|Llegaría cuando el modelo ya está obsoleto.|La AESIA no interviene en esto.|La notificación es obligatoria.
+5-9|a55|A más alcance, más vigilancia: buscar fallos atacando el propio modelo, avisar si algo grave ocurre y protegerlo de robos.|Sí hay un segundo nivel de deberes.|El precio no reduce riesgos.|Sería un control masivo de personas, contrario al RGPD.
+5-10|a53|Es una cadena: si el del modelo no explica límites y capacidades, el de la app no puede cumplir lo suyo.|El código de los clientes no es suyo.|Puede cobrar por el modelo.|No se exige ningún seguro.
+5-11|d63,d1|El modelo es el motor y el sistema, el coche completo, con interfaz y finalidad. Cada uno tiene sus reglas.|Confundirlos lleva a exigir a quien no toca.|El sistema sí tiene deberes, según su uso.|Hay modelos que se descargan y funcionan en local.
+5-12|a751|Si la misma empresa hace el modelo y el sistema, tiene sentido que lo mire todo una sola autoridad.|No tienen competencias aquí.|La AEPD sigue con el RGPD, que es otra norma.|El autocontrol no es supervisión.
+5-13|a53|Abrir el modelo ya da mucha transparencia, así que se perdonan papeles. Pero si es muy potente, abrirlo no elimina el peligro.|Mantienen deberes, como la política de derechos de autor.|Sí hay exenciones.|Regalarlo no es lo que decide.
+5-14|a101|Quien supervisa los modelos de uso general es también quien los multa: la Comisión.|Es el tope por prácticas prohibidas, y no sería la AESIA.|No tienen esa potestad.|Hay un artículo específico para ellos.
+5-15|a1113|Se dieron dos años para poner en regla modelos ya entrenados, algo difícil de hacer hacia atrás.|No coincide con ningún plazo de estos modelos.|Es la fecha del Anexo III.|Sí tiene un plazo transitorio.
+5-16|d63,d1|GPT es el modelo; ChatGPT, el producto con pantalla, memoria y filtros. Tú contratas el producto.|Se regulan por separado.|Hay modelos cerrados y sistemas abiertos.|El sistema se construye sobre el modelo ya entrenado.
+5-17|a113b|El capítulo se aplica desde agosto de 2025, así que un modelo de octubre nace ya obligado. En agosto de 2026 empezaron las multas de la Comisión: de ahí la confusión de la Guía 1.|Ese plazo es para modelos anteriores al 2 ago 2025.|Esa fecha activa las multas del art. 101, no las obligaciones.|Es la del alto riesgo.
+5-18|a751|La Oficina de IA controla al que fabrica. A quien solo usa la herramienta lo vigila la autoridad de su país.|La exclusiva solo alcanza a quien despliega si es también el proveedor.|Las condiciones de uso son un contrato, no supervisión pública.|Quien despliega también tiene deberes y vigilancia.
+6-0|esp,a70|La AESIA nació para esto y tiene su sede en A Coruña. Le falta que una ley cierre el reparto de competencias y las sanciones.|La AEPD supervisa el RGPD; con IA y datos personales pueden coincidir las dos.|Tendría un papel en solvencia, según el proyecto caducado, no el general.|Lo mismo en mercados financieros.
+6-1|a995|Es el escalón más bajo, pero existe: mentir o callar a la autoridad se paga aparte de la infracción de fondo.|Es el de las prácticas prohibidas.|Es el del resto de obligaciones.|También cuenta la información incompleta o engañosa.
+6-2|a994|Incumplir deberes es grave, pero menos que hacer algo prohibido: por eso está en el escalón intermedio.|Se reserva a las prácticas del art. 5.|Es por informar mal a la autoridad.|No hay multas simbólicas en la norma.
+6-3|a996|Se busca que duela sin hundir el negocio. En una pyme casi siempre será el porcentaje.|Es la regla de las grandes.|No siempre: se comparan las dos.|No están exentas.
+6-4|gui|Es como la ISO 9001, pero para gestionar la IA: ordena procesos y da confianza. No sustituye al análisis legal de cada uso.|Nadie está obligado a certificarse.|La publica ISO, no la AESIA.|No es una sanción, sino una norma técnica.
+6-5|gui|Orientan sobre cómo cumplir, pero no pueden crear deberes nuevos. Si guía y Reglamento chocan, manda el Reglamento, como viste con la fecha de los GPAI.|Solo el legislador crea obligaciones.|No obligan a ningún sector.|Tampoco al sector público.
+6-6|a57|Como una autoescuela con doble pedal: pruebas en un entorno real, con la autoridad al lado, antes de salir al mercado.|No es una sanción.|Es un espacio, no un sistema.|El registro es otra herramienta.
+6-7|smc|Es la empresa que ha crecido y ya no es pyme, pero dista mucho de una multinacional. Sin esta figura, crecer un poco suponía perder todas las ventajas de golpe.|«Cap» no tiene que ver aquí con cotizar en bolsa.|La titularidad pública no la define.|Sería una gran empresa.
+6-8|a57|El Ómnibus dio un año más porque muchos países iban tarde. España fue por delante con su piloto.|Era el plazo original.|Es la fecha de las prohibiciones.|Es la del Anexo III.
+6-9|a85|No hace falta ser el perjudicado ni tener abogado: basta con tener motivos para pensar que se incumple.|No va contra la Comisión, sino contra quien incumple.|Sí la prevé, y gratuita.|El Parlamento legisla, no sanciona.
+6-10|gui|Explica cómo aplicar la gestión de riesgos a la IA. Combina bien con la 42001, que organiza todo el sistema.|Las normas ISO son voluntarias.|No es de la AESIA ni obliga.|No registra a nadie.
+6-11|gui|Lo publica un instituto del Gobierno de EE. UU. Muchas multinacionales lo usan, pero seguirlo no equivale a cumplir en Europa.|Ni para pymes ni para nadie en la UE.|No forma parte del Reglamento.|Tampoco para el sector financiero.
+6-12|a65c|Reúne a los 27 para que la norma se entienda igual en Lisboa que en Varsovia. El texto oficial lo llama Consejo de IA.|Sancionan las autoridades nacionales o la Comisión.|No es una empresa.|Nadie certifica que «cumples el Reglamento» en general.
+6-13|gui|Tu carpeta tiene ya las cuatro primeras: introducción, ejemplos, conformidad y calidad. En julio de 2026 se actualizaron por el Ómnibus.|Se queda muy corto.|Son 16, y con checklists.|Las cifras están cambiadas.
+6-14|gui|Son un espejo: enseñan qué te falta. Lo valioso es la lista de tareas que sale después.|El marcado CE exige una evaluación formal.|Tampoco sustituyen esa evaluación.|El registro se hace en la base de datos de la UE.
+6-15|gui|Salieron de probar con doce sistemas reales de empresas. Por eso traen ejemplos prácticos, como la bomba de insulina.|No tienen rango de norma.|Ningún tribunal las dictó.|No son un acuerdo del Gobierno.
+6-16|gui,met|Demuestra que te lo has tomado en serio, y eso cuenta si hay un problema. Pero nadie externo lo ha comprobado. Evita siempre la palabra «cumple».|Rellenar no es cumplir.|La AESIA no emite ese certificado.|No da inmunidad.
+6-17|a87|El AI Act no inventa un sistema nuevo: se engancha a la directiva que ya protege a quien denuncia desde dentro. En España la desarrolla la Ley 2/2023.|El RGPD protege datos, no denunciantes.|NIS2 trata de ciberseguridad.|Sí existe, y prohíbe las represalias.
+6-18|a70|Es la inspección: actúa cuando el sistema ya está en la calle. Puede pedir documentos, exigir cambios y retirarlo.|Es tarea de la autoridad notificante.|Eso lo hace un organismo notificado.|Las elaboran CEN, CENELEC y ETSI.
+6-19|a28|Vigila a los vigilantes: decide qué evaluadores son de fiar y los controla.|Es la autoridad de vigilancia del mercado.|El marcado CE lo pone el proveedor.|Es el representante autorizado.
+6-20|a28|Es como la ITV: evalúa con permiso oficial, pero no es la policía ni pone multas.|Multar corresponde a las autoridades.|Lo designa la autoridad notificante de su país.|Existe y tiene su propia sección.
+6-21|a996|«Podrá ser por el porcentaje o el importe, según cuál sea menor». Con 1 millón de facturación, el 3 % son 30.000 euros, no 15 millones.|Es la regla de las grandes empresas.|No hay importe único.|No hay años de gracia.
+6-22|smc|Un escalón por encima de la pyme, que llega a 249 empleados. La definición oficial está en una recomendación, no en el propio Reglamento.|Con menos de 250 empleados y esa facturación sería una pyme.|Cotizar no es el criterio.|Hay límite de empleados y también financiero.
+6-23|a57|Es un diploma de prácticas: cuenta qué se probó y con qué resultado, y puede acelerar trámites posteriores.|La conformidad sigue otro camino.|No da inmunidad.|No es un permiso de venta.
+6-24|a171|No basta con hacerlo bien: hay que poder enseñarlo. Políticas, procedimientos e instrucciones, por escrito y al día.|La ISO ayuda, pero no se exige ni basta con presentarla.|No es lo que pide el art. 17.|No existe ese comité.
+6-25|a171|Van de la estrategia de cumplimiento a quién responde de qué. No hace falta memorizarlos, pero sí saber que riesgos, vigilancia e incidentes son la g), la h) y la i).|Se queda corto.|También.|Se pasa.
+6-26|a172|Tres personas pueden repartirse los papeles de treinta. Lo que no puede bajar es la protección de la gente.|Documentar sigue siendo obligatorio.|La norma dice expresamente que es proporcional.|No hay un límite de diez empleados.
+6-27|a174|La normativa financiera ordena la casa por dentro. Quedan fuera los tres puntos que protegen a las personas frente al sistema: prever, vigilar y avisar.|Son las letras b), c) y d), que se dan por cubiertas.|La exención es parcial.|Son las letras j) y l), también cubiertas.
+6-28|a251,a171|El rol trae consigo el paquete completo. Si rebautizas o rediseñas un sistema de alto riesgo, heredas también el sistema de calidad.|Un empleado no es operador.|Solo si se convierten en proveedores.|Deja de ser exclusivo cuando otro asume el rol.
+6-29|esp|Los proyectos que no se aprueban antes de disolver las Cortes se pierden. Es la caducidad parlamentaria habitual, no un rechazo del texto.|No llegó a votarse.|No intervino ningún tribunal.|Una guía no puede sustituir a una ley.
+6-30|a113|Un reglamento europeo obliga por sí mismo; una directiva necesita ley nacional. Es la diferencia clave.|Eso pasaría con una directiva.|Alcanza a cualquier empresa que provea o use IA.|No es voluntario.
+6-31|a65,gui|Un borrador muestra por dónde irá la interpretación, útil para orientarte, pero puede cambiar tras la consulta. Cítalo siempre como borrador.|Ni siquiera la versión final será vinculante.|No es una sentencia.|El Anexo III solo cambia por la vía legal.
+6-32|a11|El contenido se simplifica, no desaparece, y el evaluador no puede rechazarlo por usar ese formato.|Hay que documentar antes de comercializar.|La AESIA no la redacta.|Un folleto comercial no prueba seguridad.
+7-0|a2d|Uno regula el producto; el otro, los datos. Un filtro de CV debe cumplir los dos a la vez.|El propio AI Act dice que no afecta al RGPD.|Las pymes cumplen el RGPD como cualquiera.|En el sector público también rigen los dos.
+7-1|r28|Cuando pegas datos de un cliente en una herramienta, se los das a otra empresa. Necesitas un contrato que diga qué puede hacer con ellos.|El precio no protege los datos.|La comodidad tampoco.|La fama no es una garantía jurídica.
+7-2|r28,r5|Con una cuenta personal no hay contrato, no sabes si se entrenará con esos datos y la empresa ni se entera. Es el riesgo más común en una pyme.|Es una molestia, no el riesgo principal.|El art. 5 no habla de cuentas gratuitas.|Marcar contenido es deber del proveedor.
+7-3|r22|Que una persona pueda mirar tu caso. No prohíbe la ayuda de la IA, sino que decida sola en algo importante.|Es al revés: protege a la persona.|No obliga a automatizar.|Con intervención humana real se puede.
+7-4|r35|La palabra es «probable». Se hace antes de empezar, cuando el tratamiento por su tipo o escala puede causar daño.|Sería exigirla para todo.|También obliga a empresas privadas.|El tamaño no exime: cuenta el riesgo.
+7-5|et|El comité tiene derecho a saber en qué se basa el algoritmo que reparte turnos o evalúa. Es información, no veto.|Informar no es autorizar.|No obliga a usar IA.|Sí la hay, desde la llamada «ley rider» de 2021.
+7-6|a4|Pasó de «garantizar un nivel suficiente» a «adoptar medidas». Es más suave, pero sigues necesitando algo que enseñar: una formación, una guía interna.|El artículo sigue ahí, reescrito.|Se aplica desde febrero de 2025.|Obliga a proveedores y a quien despliega.
+7-7|r5|Pregunta útil antes de pegar nada: ¿hace falta el nombre? Muchas veces basta con «el cliente» y cifras aproximadas.|Es llevarte tus datos a otro proveedor.|No existe como principio.|Tampoco es un principio del RGPD.
+7-8|r9|Un diagnóstico en manos equivocadas puede costar un empleo. Por eso, de entrada, está prohibido tratarlo salvo excepción.|La salud nunca es un dato ordinario.|Los expedientes no son públicos.|Si se puede saber de quién es, sigue siendo personal aunque falte el nombre.
+7-9|r33|El reloj corre desde que lo sabes, no desde que pasó. Por eso conviene tener el procedimiento escrito antes.|Muy por encima del plazo.|Todavía más.|Es uno de los plazos más conocidos del RGPD.
+7-10|r37|Depende de qué datos tratas y a qué escala. La ley española añade una lista de entidades, así que conviene comprobarla.|No es universal.|Usar IA de pago no lo activa.|Existe y es frecuente.
+7-11|sch,r22|El banco decía «yo decido»; el Tribunal miró la realidad: si casi siempre sigue la nota, quien decide es la nota.|Una probabilidad sobre una persona es un dato personal.|El Tribunal dijo justo lo contrario.|Necesita una excepción y garantías.
+7-12|a4,gui|La gente usa IA porque le ayuda. Si no das una vía segura, buscará una insegura.|Prohibir hablar solo lo oculta.|Sin criterio común, los datos acaban en cualquier parte.|El incidente es lo que quieres evitar.
+7-13|r13|Nadie puede ejercer un derecho si no sabe que se usan sus datos ni para qué. Se explica en lenguaje claro.|El uso interno también se informa.|El nombre de la herramienta no dice nada útil.|La información se da de entrada, sin que la pidan.
+7-14|a4b|Para saber si un sistema discrimina por origen, a veces hay que mirar el origen. Se permite solo para eso, bajo llave y con borrado posterior.|No sirve para entrenar libremente.|Hay una puerta estrecha, precisamente esta.|Se prohíbe cederlos a terceros.
+7-15|a4|Es de las pocas obligaciones que alcanzan a casi todas las empresas, aunque solo usen un asistente para redactar.|No depende del nivel de riesgo.|No hay umbral de plantilla.|No es sectorial.
+7-16|gui,r5|Un chat contesta; un agente actúa. Si puede leer todo el correo y enviar mensajes, un error ya no es una frase mala, sino un envío real.|La diferencia es la capacidad de actuar.|No está prohibido.|El modelo sigue siendo de su proveedor.
+7-17|a4b|Es un permiso excepcional, no un encargo. El propio artículo lo aclara al final.|No crea ese deber.|Tener DPO no lo cambia.|Permite un uso muy limitado.
+8-0|r28,a4,met|Buen uso y poco riesgo según el AI Act; lo que falta es orden con los datos. «Con condiciones» significa: primero el contrato y las reglas, después se empieza.|Usar datos de clientes no es una práctica del art. 5.|Redactar borradores no está en el Anexo III.|La popularidad no sustituye al contrato.
+8-1|an3,a113c,r22|Tres capas a la vez: alto riesgo por empleo, RGPD por los datos y derecho laboral por el comité. Las dos últimas ya obligan hoy.|Ordenar candidatos es decidir quién se ve primero.|Está permitido con requisitos.|Ninguna empresa queda fuera por su sector.
+8-2|a501,r13|Dos avisos: que es una IA y qué se hace con los datos de la conversación.|Un chatbot de tienda no es alto riesgo.|Es legal.|La FRIA no le corresponde.
+8-3|a61b,an3|Mira a las personas: si la IA solo vigila tuercas, es sencillo. Cambia si vigila a operarios o si su fallo puede herir a alguien.|Sin personas ni seguridad no hay motivo.|Predecir averías es legal.|No interactúa con nadie ni crea contenido.
+8-4|met,a4|Primero la foto, luego el diagnóstico. Suele aparecer más IA de la que dirección cree.|Esperar solo aumenta el problema.|Prohibir a ciegas empuja al uso oculto.|Cambiar de herramienta sin saber los usos no arregla nada.
+8-5|r28,met|El asistente encuentra en segundos lo que antes nadie buscaba. Una carpeta mal compartida deja de ser invisible.|No es una práctica prohibida.|El riesgo depende del uso.|El proveedor protege su servicio, no tus permisos.
+8-6|met|No saber es un resultado válido y honesto. Lo peligroso es rellenar los huecos con optimismo.|Es clasificar a la baja sin base.|Es decidir a ciegas.|Tampoco se condena sin datos.
+8-7|a5f|El candidato aún no es empleado, pero la Comisión entiende que la protección empieza en la selección. Además, leer emociones en vídeo es muy poco fiable.|Afecta a quién consigue el trabajo.|Avisar no levanta la prohibición.|Registrarlo tampoco.
+8-8|an3,et,r22|Hay demasiadas alarmas para seguir sin mirar: empleo, perfiles y comité. Frenar no es decir que no, es analizar antes.|Una mejora de gestión puede afectar a derechos.|Puntuar rendimiento no está prohibido en sí; leer emociones, sí.|El uso interno es justo el que afecta a la plantilla.
+8-9|a501,met|Dar salida a una persona evita el bucle de «no te he entendido» y corrige errores a tiempo.|Suma mucho en la práctica y como prueba de diligencia.|No sube el riesgo: lo baja.|El aviso sigue siendo obligatorio.
+8-10|met,r28|Probar en pequeño hace que los errores también sean pequeños. Primero permisos, luego diez personas, después el resto.|El fallo se multiplicaría por toda la plantilla.|Multiplica las filtraciones.|Sin registros no podrás saber qué pasó.
+8-11|an3,a61|El sistema es el mismo; cambia para qué se usa. Por eso cada cambio de finalidad reabre el análisis.|No afecta a personas ni a la seguridad.|Más sensores sobre la misma máquina no cambian el uso.|Cambiar de nave tampoco.
+8-12|met|Con esos datos puedes responder a lo esencial: quién usa qué, con qué información y quién lo vigila.|El precio interesa a compras, no al riesgo.|La marca no dice para qué se usa.|El número de usuarios no revela qué datos entran.
+8-13|r28,r5,met|Se corta el riesgo y se da una alternativa. Solo prohibir dura una semana.|La queja llega cuando el daño ya está hecho.|Borrar no garantiza que el proveedor no lo conserve, y puede haber una brecha que valorar.|Un contrato no legaliza una mala práctica.
+8-14|met|Son dos requisitos a la vez. Riesgo bajo sin contrato firmado es «con condiciones».|La marca no es un análisis.|El silencio tampoco.|Lo barato puede salir caro.
+8-15|met,a265|El proveedor cambia condiciones, la norma cambia y el uso crece. Un análisis de hace un año puede no describir lo que haces hoy.|Todo cambia, también el uso.|El precio es lo menos importante.|Llegarías tarde.
+8-16|r22,et,a4|Que falte una pieza no significa vía libre. RGPD, Estatuto y alfabetización ya obligan, y el sistema que elijas hoy lo tendrás en 2027.|Confunde el AI Act con toda la ley.|El origen del proveedor no exime.|Están permitidos, con condiciones.
+8-17|a63p,a64|«Preparatorio» es la excusa más repetida. Prueba rápida: si pone nota a personas, perfila, y si perfila, es alto riesgo.|Vale solo si no hay perfiles ni influencia real.|Un contrato no cambia la clasificación legal.|De ella dependen las obligaciones.
+8-18|r5,met|La IA redacta rápido y se equivoca con aplomo. En un despacho, ese error lleva tu firma. Un clic humano antes de enviar cambia todo el riesgo.|Ante el cliente responde el despacho.|Los agentes no están prohibidos.|Avisar no corrige el error ni protege la confidencialidad.`;
+const WHY={};PQ.trim().split('\n').forEach(l=>{const [k,ley,w,...x]=l.split('|');WHY[k]={ley:ley.split(','),w,x}});
+/* expedientes: ley que sustenta cada paso */
+const EXPLEY=[['r28,met','an3,d4','r28,a4','met'],['an3,a63p','a62,d4','a113c,r22,et','met'],['r28,met','an3,d4','r28','met'],['a501','d3,a251','a505','met'],['a61b,an3','a61b','an3,et','met'],['met','r33,r28','met','a4,met']];
+
 /* Estudio: progreso, repaso espaciado, ráfaga, simulacro, expedientes, biblioteca y menú */
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const KEY='aiact-escuadra-v1',EURLEX='https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727';
-const DEF=()=>({unlocked:1,best:{},stars:{},weak:{},right:{},srs:{},cases:{},exam:0,dif:1,snd:1,stats:{a:0,c:0},v:16});
+const DEF=()=>({unlocked:1,best:{},stars:{},weak:{},right:{},srs:{},cases:{},exam:0,dif:1,snd:1,mus:1,stats:{a:0,c:0},v:16});
 let save=load();
 function load(){let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   const s=Object.assign(DEF(),o);
@@ -760,21 +1081,52 @@ function weakCards(){const m=new Map();eachQ((li,qi,k)=>{if(save.weak[k]>0){cons
 /* ---------- ventana ---------- */
 let onKey=null,cdTimer=0;
 function modal(h){$('#modalBox').innerHTML=h;$('#modal').classList.remove('hidden');$('#modalBox').scrollTop=0;onKey=null}
-function closeModal(){$('#modal').classList.add('hidden');$('#modalBox').innerHTML='';clearInterval(cdTimer);clearInterval(exTimer);onKey=null}
+function closeModal(){hush();$('#modal').classList.add('hidden');$('#modalBox').innerHTML='';clearInterval(cdTimer);clearInterval(exTimer);onKey=null}
 const btns=(...b)=>`<div class="row">${b.map(([id,t,c])=>`<button class="btn ${c||''}" id="${id}">${t}</button>`).join('')}</div>`;
 const starsH=(n,c)=>`<div class="${c}">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`.replace('class="stars"','class="stars st"');
-/* pinta una pregunta y llama a done(ok) cuando se pulsa Continuar. fb=false: sin corrección */
-function askUI({tag,q,answers,expl,extraBad,extraOk,next,fb=true},done){
-  const opts=shuffle(answers.map((t,i)=>({t,ok:i===0})));
+/* pinta una pregunta y llama a done(ok) al pulsar Continuar. fb=false: sin corrección. k: clave de la explicación; ley: leyes sueltas */
+function askUI({tag,q,answers,expl,extraBad,extraOk,next,fb=true,k,ley,n=0},done){
+  const opts=shuffle(answers.map((t,i)=>({t,i,ok:i===0})));
   modal(`<div class="tag">${tag}</div><h2>${esc(q)}</h2><div class="opts">${opts.map((o,i)=>`<button class="opt"><em>${i+1}</em><span>${esc(o.t)}</span></button>`).join('')}</div><div id="fb"></div>`);
-  let r=null;const go=()=>done(r);
-  const ans=i=>{if(r!==null||!opts[i])return;r=opts[i].ok;if(!fb)return go();
+  let r=null;const go=()=>{hush();done(r)};
+  const ans=i=>{if(r!==null||!opts[i])return;r=opts[i].ok;if(!fb)return done(r,opts[i].i);
     $$('#modalBox .opt').forEach((b,j)=>{b.disabled=true;if(opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('no')});
-    r?sfx.ok():sfx.bad();
-    $('#fb').innerHTML=`<div class="fb ${r?'good':'badf'}"><b>${r?'Correcto.':'No es esa.'}</b> ${r?(extraOk||''):(extraBad||'')}<p>${esc(expl)}</p></div>`+btns(['go',next||'Continuar']);
-    $('#go').onclick=go;$('#go').focus({preventScroll:true});$('#go').scrollIntoView({block:'nearest'})};
+    r?sfx.ok(n):sfx.bad();
+    $('#fb').innerHTML=`<div class="fb ${r?'good':'badf'}"><b>${r?'Correcto.':'No es esa.'}</b> ${r?(extraOk||''):(extraBad||'')}<p>${esc(expl)}</p></div><div class="row"><button class="btn ${r?'g':'r'}" id="why" aria-expanded="false">¿Por qué?</button><button class="btn" id="go">${next||'Continuar'}</button></div><div id="wbox"></div>`;
+    $('#go').onclick=go;
+    $('#why').onclick=()=>{const w=$('#wbox'),on=!w.innerHTML;$('#why').setAttribute('aria-expanded',on);sfx.paper();if(!on){hush();w.innerHTML='';return}whyPanel(w,{k,ley,q,a:answers,pick:opts[i].i,expl});w.scrollIntoView({block:'start',behavior:'smooth'})};
+    $('#go').focus({preventScroll:true});$('#go').scrollIntoView({block:'nearest'})};
   $$('#modalBox .opt').forEach((b,i)=>b.onclick=()=>ans(i));
-  onKey=e=>{const n=+e.key;if(n>=1&&n<=4){ans(n-1);e.preventDefault()}}}
+  onKey=e=>{if(e.target.tagName==='INPUT')return;const n=+e.key;if(n>=1&&n<=4){ans(n-1);e.preventDefault()}}}
+
+/* ---------- ¿Por qué?: explicación, ley y preguntas a Claude ---------- */
+const URLS={r:'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679',e:'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430',s:'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:62021CJ0634'};
+const SEAL=['Resumen nuestro, no literal','Texto literal','Definición recogida en las guías de la AESIA'];
+function leyHTML(id){const l=LEY[id],u=l.u?URLS[l.u]:l.n?(id==='an3'?EURLEX:'https://ai-act-service-desk.ec.europa.eu/es/ai-act/article-'+l.n):'';
+  return `<blockquote class="ley ${l.l===1?'lit':''}"><b>${esc(l.t)}</b><p>${esc(l.x)}</p><small>${SEAL[l.l]}${u?` · <a href="${u}" target="_blank" rel="noopener">${l.u||id==='an3'?'Ver la fuente oficial':'Ver el artículo '+l.n+' completo'}</a>`:''}</small></blockquote>`}
+function whyBody({k,ley,a,pick,expl}){const w=k&&WHY[k],ids=w?w.ley:(ley||[]),li=(t,x)=>`<li><b>${esc(t)}.</b> ${esc(x)}</li>`;
+  const rest=w?[1,2,3].filter(i=>i!==pick):[];
+  return `<h3>Por qué es «${esc(a[0])}»</h3><p>${esc(w?w.w:expl)}</p>${w&&pick>0?`<h3>Por qué no la que has elegido</h3><p><b>${esc(a[pick])}.</b> ${esc(w.x[pick-1])}</p>`:''}${rest.length?`<details><summary>${pick>0?'Las otras dos opciones':'Por qué no las demás'}</summary><ul>${rest.map(i=>li(a[i],w.x[i-1])).join('')}</ul></details>`:''}${ids.length?`<h3>Qué dice la norma</h3>${ids.map(leyHTML).join('')}`:''}`}
+let SMP=null,TTS=null;const cap=(n,f)=>{try{if(window.claude&&claude.use)claude.use(n).then(x=>{if(x)f(x)}).catch(()=>{})}catch(e){}};
+cap('sample',x=>SMP=x);cap('tts',x=>TTS=x);
+function hush(){try{if(TTS)TTS.stop()}catch(e){}if(hush.a){hush.a.abort();hush.a=null}}
+function whyPanel(box,o){
+  box.innerHTML=`<div class="why">${TTS?'<button class="lk" id="say">Escuchar la explicación</button>':''}${whyBody(o)}${SMP?`<h3>¿Sigues con dudas?</h3><div class="chips"><button>Explícamelo más fácil</button><button>Ponme un ejemplo de pyme</button><button>Dame un truco para recordarlo</button></div><form id="cq"><input id="cqi" maxlength="300" placeholder="Pregunta lo que quieras" aria-label="Tu pregunta"><button class="btn">Preguntar</button></form><div id="cqa" aria-live="polite"></div>`:''}<div class="row"><button class="btn" id="go2">Continuar</button></div></div>`;$('#go2').onclick=()=>$('#go').click();
+  const w=o.k&&WHY[o.k];
+  if(TTS){const b=$('#say');let on=false;b.onclick=async()=>{if(on){hush();return}on=true;b.textContent='Parar';try{await TTS.speak((w?w.w:o.expl)+(w&&o.pick>0?' Tu respuesta no era correcta. '+w.x[o.pick-1]:''),{language:'es'})}catch(e){if(e&&e.code==='not_granted')b.remove()}on=false;b.textContent='Escuchar la explicación'}}
+  if(SMP){const hist=[],ctx=`Eres un profesor paciente que ayuda a Daniel a estudiar el Reglamento europeo de IA (AI Act). Tiene formación jurídica, no ejerce en España. Responde en español claro, en 120 palabras como máximo, sin listas largas ni formato Markdown. Apóyate solo en el material de abajo; si la respuesta no está ahí, dilo y remite a EUR-Lex. No inventes artículos, fechas ni cifras. No des asesoramiento jurídico ni digas que alguien «cumple».
+PREGUNTA: ${o.q}
+CORRECTA: ${o.a[0]}
+${o.pick>0?'ÉL ELIGIÓ: '+o.a[o.pick]:'Ha acertado.'}
+OTRAS: ${o.a.slice(1).join(' | ')}
+EXPLICACIÓN: ${w?w.w:o.expl}
+NOTA: ${o.expl}
+NORMA: ${(w?w.ley:o.ley||[]).map(i=>LEY[i].t+(LEY[i].l===1?' (literal): ':' (resumen): ')+LEY[i].x).join('\n')}`;
+    const askC=async t=>{t=t.trim();if(!t||hush.a)return;const box=$('#cqa'),q=document.createElement('p'),p=document.createElement('p');q.className='q';q.textContent=t;p.textContent='Pensando…';box.append(q,p);$('#cqi').value='';hist.push({role:'user',content:hist.length?t:ctx+'\n\nSU DUDA: '+t});
+      const ab=hush.a=new AbortController();try{const r=await SMP(hist.slice(),{signal:ab.signal,cache:false,onText:({text})=>{p.textContent=text}});p.textContent=r.text;hist.push({role:'assistant',content:r.text})}
+      catch(e){hist.pop();p.textContent=e&&e.code==='rate_limited'?'Has llegado al límite por ahora. Inténtalo en unos minutos.':e&&e.code==='not_granted'?'Sin permiso para consultar a Claude. Puedes activarlo en esta página.':ab.signal.aborted?'Respuesta detenida.':'No ha llegado la respuesta. Vuelve a intentarlo.'}
+      if(hush.a===ab)hush.a=null};
+    $$('.chips button').forEach(b=>b.onclick=()=>askC(b.textContent));$('#cq').onsubmit=e=>{e.preventDefault();askC($('#cqi').value)}}}
 const refQ=(li,q)=>`Repasa la ficha «${esc(LV[li].cards[q.c].t)}».`;
 
 /* ---------- series: ráfaga, repaso, simulacro ---------- */
@@ -783,7 +1135,7 @@ function series(list,title){
   const step=()=>{if(n>=list.length){modal(`<h2>${title}: terminado</h2><p class="big">${ok} de ${list.length}</p><p>${miss.size?'Lo que has fallado volverá mañana. Repasa ahora sus fichas.':'Sin fallos. Estas preguntas tardarán más en volver.'}</p>`+btns(...(miss.size?[['rv','Repasar fichas']]:[]),['mn','Volver al menú','g']));
       if(miss.size)$('#rv').onclick=()=>showCards([...miss],'Para repasar');$('#mn').onclick=home;return}
     const [li,qi]=list[n],q=LV[li].qs[qi];
-    askUI({tag:`${title} · ${n+1} de ${list.length} · ${esc(LV[li].n)}`,q:q.q,answers:q.a,expl:q.e,extraBad:refQ(li,q)},r=>{record(li,qi,r);if(r)ok++;else miss.add(li+'-'+q.c);n++;step()})};
+    askUI({k:li+'-'+qi,tag:`${title} · ${n+1} de ${list.length} · ${esc(LV[li].n)}`,q:q.q,answers:q.a,expl:q.e,extraBad:refQ(li,q)},r=>{record(li,qi,r);if(r)ok++;else miss.add(li+'-'+q.c);n++;step()})};
   step()}
 function blitz(){const p=[];eachQ((li,qi,k)=>{if(li<save.unlocked)p.push([li,qi,Math.random()*(1+2*(save.weak[k]||0)+(isM(k)?0:1.5))])});series(p.sort((a,b)=>b[2]-a[2]).slice(0,10),'Ráfaga')}
 function review(){const d=dueList();if(!d.length){modal('<h2>Nada pendiente hoy</h2><p>Aquí vuelve cada pregunta justo cuando toca: al día siguiente si la fallas y cada vez más tarde si la aciertas.</p>'+btns(['mn','Cerrar']));$('#mn').onclick=home;return}series(d.slice(0,15),'Repaso de hoy')}
@@ -795,9 +1147,9 @@ function exam(){
     const end=Date.now()+9e5,res=[];let fin=false;
     const finish=()=>{if(fin)return;fin=true;clearInterval(exTimer);const ok=res.filter(x=>x[2]).length;save.exam=Math.max(save.exam,ok);res.forEach(([l,q,r])=>record(l,q,r));persist();
       const by=LV.map((l,i)=>[l.n,res.filter(x=>x[0]===i)]).filter(x=>x[1].length),bad=res.filter(x=>!x[2]);
-      modal(`<h2>Resultado del simulacro</h2><p class="big">${ok} de 20</p><p class="mut">Mejor marca: ${save.exam} de 20.${res.length<20?' Se acabó el tiempo.':''}</p><div class="res">${by.map(([n,x])=>{const c=x.filter(y=>y[2]).length;return `<div><span>${esc(n)}</span><u><i style="width:${100*c/x.length}%"></i></u><span>${c}/${x.length}</span></div>`}).join('')}</div>${bad.length?'<h3>Tus fallos</h3>'+bad.map(([l,i])=>{const q=LV[l].qs[i];return `<details><summary>${esc(q.q)}</summary><p><b>${esc(q.a[0])}</b></p><p>${esc(q.e)}</p></details>`}).join(''):''}`+btns(['mn','Volver al menú']));$('#mn').onclick=home};
+      modal(`<h2>Resultado del simulacro</h2><p class="big">${ok} de 20</p><p class="mut">Mejor marca: ${save.exam} de 20.${res.length<20?' Se acabó el tiempo.':''}</p><div class="res">${by.map(([n,x])=>{const c=x.filter(y=>y[2]).length;return `<div><span>${esc(n)}</span><u><i style="width:${100*c/x.length}%"></i></u><span>${c}/${x.length}</span></div>`}).join('')}</div>${bad.length?'<h3>Tus fallos</h3>'+bad.map(([l,i,,pick])=>{const q=LV[l].qs[i];return `<details class="why"><summary>${esc(q.q)}</summary>${whyBody({k:l+'-'+i,a:q.a,pick,expl:q.e})}</details>`}).join(''):''}`+btns(['mn','Volver al menú']));$('#mn').onclick=home};
     const step=()=>{if(fin)return;if(res.length>=20)return finish();const [li,qi]=list[res.length],q=LV[li].qs[qi];
-      askUI({tag:`Simulacro · ${res.length+1} de 20 · <span id="clk"></span>`,q:q.q,answers:q.a,fb:false},r=>{res.push([li,qi,r]);step()});tick()};
+      askUI({tag:`Simulacro · ${res.length+1} de 20 · <span id="clk"></span>`,q:q.q,answers:q.a,fb:false},(r,pick)=>{res.push([li,qi,r,pick]);step()});tick()};
     const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1e3)),c=$('#clk');if(c)c.textContent=`quedan ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s)finish()};
     clearInterval(exTimer);exTimer=setInterval(tick,1e3);step()}}
 
@@ -809,7 +1161,7 @@ function runCase(i){const e=EXP[i];let n=0,ok=0;
   const step=()=>{if(n>=e.s.length){save.cases[i]=Math.max(save.cases[i]||0,ok);persist();
       modal(`<div class="tag">Has acertado ${ok} de ${e.s.length} pasos</div><h2>Análisis de impacto de implantación</h2><div class="ficha"><b>${esc(e.n)}</b><p class="d">${esc(e.f.r)}</p><p>Confianza: ${e.f.c.toLowerCase()}.</p><h3>Condiciones y medidas</h3><ul>${e.f.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Información que falta</h3><p>${esc(e.f.m)}</p><h3>Evaluaciones formales</h3><p>${esc(e.f.o)}</p><p class="mut">Preliminar, pendiente de revisión profesional. No es una EIPD, una FRIA ni asesoramiento jurídico.</p></div>`+btns(['nx','Otros expedientes'],['mn','Volver al menú','g']));
       $('#nx').onclick=cases;$('#mn').onclick=home;return}
-    const s=e.s[n];askUI({tag:`${esc(e.n)} · ${esc(s.p)} (${n+1} de ${e.s.length})`,q:(n?'':e.d+' ')+s.q,answers:s.a,expl:s.e},r=>{if(r)ok++;n++;step()})};
+    const s=e.s[n];askUI({ley:EXPLEY[i][n].split(','),tag:`${esc(e.n)} · ${esc(s.p)} (${n+1} de ${e.s.length})`,q:(n?'':e.d+' ')+s.q,answers:s.a,expl:s.e},r=>{if(r)ok++;n++;step()})};
   step()}
 
 /* ---------- fichas ---------- */
@@ -825,28 +1177,83 @@ function home(){closeModal();stopGame();$('#game').classList.add('hidden');$('#m
   <div class="wrap"><div class="stats"><span><b>${mastered()} de ${totalQ()}</b>preguntas dominadas</span><span><b>${pct} %</b>de aciertos</span><span><b>${save.stats.a}</b>respuestas</span></div>
   <div class="modes"><button class="mode" id="m1"><b>Repaso de hoy</b><span>${due?due+(due===1?' pregunta pendiente':' preguntas pendientes'):'Nada pendiente'}</span></button><button class="mode" id="m2"><b>Expedientes</b><span>${cs} de ${EXP.length} casos de pymes resueltos</span></button><button class="mode" id="m3"><b>Simulacro</b><span>${save.exam?'Mejor marca: '+save.exam+' de 20':'20 preguntas, 15 minutos'}</span></button><button class="mode" id="m4"><b>Ráfaga de 10</b><span>Preguntas mezcladas</span></button><button class="mode" id="m5"><b>Biblioteca</b><span>Todas las fichas</span></button><button class="mode" id="m6"><b>Puntos débiles</b><span>Fichas de lo que fallas</span></button></div>
   <h2 class="t">Campaña</h2><div class="grid">${LV.map((l,i)=>`<button class="lvl" data-l="${i}" ${i>=save.unlocked?'disabled':''} style="background-image:url(img/th${i}.jpg)"><span class="num">${i+1}</span>${starsH(save.stars[i]||0,'st').replace('<div','<span').replace('</div>','</span>')}<div><b>${esc(l.n)}</b><small>${i>=save.unlocked?'Supera el nivel anterior':masteredIn(i)+' de '+l.qs.length+' dominadas'}</small><p class="bar" style="margin-bottom:0"><i style="width:${100*masteredIn(i)/l.qs.length}%"></i></p></div></button>`).join('')}</div>
-  <div class="opt-row"><span>Dificultad del combate</span><span class="seg">${DIF.map((d,i)=>`<button data-d="${i}" class="${save.dif===i?'on':''}" aria-pressed="${save.dif===i}">${d[0]}</button>`).join('')}</span><button class="lk" id="snd">Sonido: ${save.snd?'sí':'no'}</button><button class="lk" id="all">Desbloquear todos los niveles</button><button class="lk" id="rst">Reiniciar progreso</button></div>
+  <div class="opt-row"><span>Dificultad del combate</span><span class="seg">${DIF.map((d,i)=>`<button data-d="${i}" class="${save.dif===i?'on':''}" aria-pressed="${save.dif===i}">${d[0]}</button>`).join('')}</span><button class="lk" id="snd">Efectos: ${save.snd?'sí':'no'}</button><button class="lk" id="mus">Música: ${save.mus?'sí':'no'}</button><button class="lk" id="all">Desbloquear todos los niveles</button><button class="lk" id="rst">Reiniciar progreso</button></div>
   <footer>Contenido orientativo, contrastado el 29 dic 2026 con el <a href="${EURLEX}" target="_blank" rel="noopener">texto consolidado del Reglamento (UE) 2024/1689</a>. Es una herramienta de estudio, no asesoramiento jurídico.</footer></div>`;
   [review,cases,exam,blitz,()=>library(),()=>showCards(weakCards(),'Tus puntos débiles')].forEach((f,i)=>$('#m'+(i+1)).onclick=f);
   $$('.lvl').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
   $$('.seg button').forEach(b=>b.onclick=()=>{save.dif=+b.dataset.d;persist();$$('.seg button').forEach(x=>{const on=x===b;x.className=on?'on':'';x.setAttribute('aria-pressed',on)})});
-  $('#snd').onclick=e=>{save.snd=save.snd?0:1;persist();e.target.textContent='Sonido: '+(save.snd?'sí':'no');sfx.ok()};
+  $('#snd').onclick=e=>{save.snd=save.snd?0:1;persist();e.target.textContent='Efectos: '+(save.snd?'sí':'no');sfx.ok()};$('#mus').onclick=e=>{save.mus=save.mus?0:1;persist();e.target.textContent='Música: '+(save.mus?'sí':'no')};
   $('#all').onclick=()=>{save.unlocked=LV.length;persist();home()};
   $('#rst').onclick=()=>{modal('<h2>¿Reiniciar el progreso?</h2><p>Se borran niveles, récords, repasos y puntos débiles guardados en este navegador.</p>'+btns(['y','Sí, reiniciar','r'],['mn','Cancelar','g']));$('#y').onclick=()=>{save=DEF();persist();home()};$('#mn').onclick=home}}
 
-/* ---------- sonido: todo sintetizado, sin archivos ---------- */
-let AC=null,OUT=null,NB=null;
-function ac(){if(!save.snd)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-18;c.ratio.value=6;OUT=AC.createGain();OUT.gain.value=.8;OUT.connect(c);c.connect(AC.destination);
-  NB=AC.createBuffer(1,AC.sampleRate*1.5,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
-function noise(dur,f0,f1,vol,q,type){const a=ac();if(!a)return;const t=a.currentTime,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NB;f.type=type||'lowpass';f.Q.value=q||.7;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(OUT);s.start(t,Math.random()*.4,dur+.05)}
-function tone(f0,f1,dur,vol,type,dl){const a=ac();if(!a)return;const t=a.currentTime+(dl||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(OUT);o.start(t);o.stop(t+dur+.02)}
-let lastHit=0;
-const sfx={shot:k=>{const p=.9+Math.random()*.2;noise(.09,5200*p,500,.13);tone(170*p,55,.07,.12)},
-  hit:()=>{const n=performance.now();if(n-lastHit<45)return;lastHit=n;noise(.05,1800,500,.07,2,'bandpass')},
-  boom:()=>{noise(.9,1500,60,.55);tone(110,28,.55,.5)},whistle:()=>tone(1500,420,.55,.05),
-  down:()=>noise(.22,700,120,.16),ok:()=>{tone(523,523,.14,.12,'triangle');tone(784,784,.24,.12,'triangle',.1)},bad:()=>{tone(200,120,.3,.12,'sawtooth')},
-  paper:()=>noise(.25,3000,6000,.08,1,'bandpass'),warn:()=>{tone(880,880,.1,.08,'square');tone(880,880,.1,.08,'square',.16)},
-  thunder:()=>noise(1.4,420,45,.5),win:()=>[392,523,659,784].forEach((f,i)=>tone(f,f,.3,.12,'triangle',i*.13))};
+/* ---------- sonido: todo se sintetiza en el momento, sin archivos ----------
+   Buses: efectos (con reverberación), ambiente y música. La música sube de intensidad con el combate y se amortigua al leer. */
+let AC=null,BUS=null,NB=null;
+function ac(){if(!save.snd&&!save.mus)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;c.release.value=.18;c.connect(AC.destination);
+    NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const ir=AC.createBuffer(2,AC.sampleRate*1.9,AC.sampleRate);for(let k=0;k<2;k++){const q=ir.getChannelData(k);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/q.length,3.2)}
+    const g=v=>{const n=AC.createGain();n.gain.value=v;return n},rv=AC.createConvolver();rv.buffer=ir;const wet=g(.32);rv.connect(wet);wet.connect(c);
+    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9000;lp.connect(c);
+    BUS={fx:g(1.5),rev:rv,mus:g(0),amb:g(0),lp};BUS.fx.connect(c);BUS.mus.connect(lp);BUS.amb.connect(lp)}
+  if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+const panOf=x=>x===undefined?0:clamp((x/640-.5)*1.5,-.8,.8);
+function out(pan,send,bus){const n=AC.createGain();let o=n;if(pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=pan;n.connect(p);o=p}o.connect(bus||BUS.fx);if(send){const s=AC.createGain();s.gain.value=send;o.connect(s);s.connect(BUS.rev)}return n}
+/* tope de voces: si el audio está en pausa o saturado, no se acumulan nodos */
+let VO=0;const room=o=>AC.state==='running'&&VO<(o.bus?110:80),live=s=>{VO++;s.onended=()=>VO--};
+function noise(dur,f0,f1,vol,o={}){if(!(o.bus||save.snd)||!ac()||!room(o))return;const t=(o.at||AC.currentTime)+(o.dl||0),s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=out(o.pan,o.rev,o.bus);s.buffer=NB;f.type=o.type||'lowpass';f.Q.value=o.q||.7;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);g.gain.setValueAtTime(o.atk?.0001:vol,t);if(o.atk)g.gain.exponentialRampToValueAtTime(vol,t+o.atk);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);live(s);s.start(t,Math.random()*.5,dur+.05)}
+function tone(f0,f1,dur,vol,type,o={}){if(!(o.bus||save.snd)||!ac()||!room(o))return;const t=(o.at||AC.currentTime)+(o.dl||0),s=AC.createOscillator(),g=out(o.pan,o.rev,o.bus);s.type=type||'sine';s.frequency.setValueAtTime(f0,t);if(f1!==f0)s.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(o.atk?.0001:vol,t);if(o.atk)g.gain.exponentialRampToValueAtTime(vol,t+o.atk);g.gain.exponentialRampToValueAtTime(.0001,t+dur);let n=s;if(o.cut){n=AC.createBiquadFilter();n.type='lowpass';n.frequency.value=o.cut;s.connect(n)}n.connect(g);live(s);s.start(t);s.stop(t+dur+.03)}
+let lastHit=0,lastE=0;
+const GUN=[0,{v:.16,f:4200,d:.1,th:210},{v:.17,f:3600,d:.13,th:150},{v:.15,f:4600,d:.1,th:170},{v:.13,f:5200,d:.075,th:190},{v:.22,f:1500,d:.2,th:90}];
+const sfx={
+  shot:(tier=1,x)=>{const g=GUN[tier],p=rnd(.92,1.09),pan=panOf(x);noise(.018,9000,5000,g.v*.9,{type:'highpass',pan});noise(g.d,g.f*p,380,g.v,{pan,rev:.5});tone(g.th*p,48,g.d*.9,g.v*1.1,'sine',{pan});tone(2600,1900,.03,.012,'square',{pan,dl:.05})},
+  enemy:x=>{const n=performance.now();if(n-lastE<110)return;lastE=n;noise(.13,1900,260,.055,{pan:panOf(x),rev:.9});tone(120,50,.08,.04,'sine',{pan:panOf(x)})},
+  hit:x=>{const n=performance.now();if(n-lastHit<45)return;lastHit=n;noise(.05,1500*rnd(.8,1.3),420,.08,{q:2,type:'bandpass',pan:panOf(x)})},
+  shield:x=>{const n=performance.now();if(n-lastHit<45)return;lastHit=n;tone(1900*rnd(.9,1.1),1500,.12,.05,'triangle',{pan:panOf(x),rev:.4});tone(3100,2800,.07,.02,'sine',{pan:panOf(x)})},
+  boom:x=>{const pan=panOf(x);noise(.05,8000,1200,.45,{pan});noise(1.15,1300,45,.6,{pan,rev:.8});tone(105,24,.75,.6,'sine',{pan});noise(1.5,3200,500,.05,{type:'bandpass',dl:.25,pan,atk:.1})},
+  small:x=>{noise(.28,1100,90,.26,{pan:panOf(x),rev:.5});tone(120,40,.2,.2,'sine',{pan:panOf(x)})},
+  whistle:()=>{tone(1700,380,.6,.045,'sine',{rev:.4});tone(1500,340,.7,.03,'triangle',{dl:.12,rev:.4})},
+  down:x=>{noise(.2,600,110,.14,{pan:panOf(x)});noise(.08,2400,900,.04,{type:'bandpass',dl:.07,pan:panOf(x)})},
+  bag:x=>noise(.09,900,250,.07,{pan:panOf(x)}),
+  ok:(n=0)=>[0,4,7,12].forEach((s,i)=>tone(392*2**((s+Math.min(n,5)*2)/12),392*2**((s+Math.min(n,5)*2)/12),.34,.085,'triangle',{dl:i*.07,rev:.5})),
+  bad:()=>{tone(196,185,.5,.1,'triangle',{rev:.5,cut:900});tone(147,131,.7,.12,'triangle',{dl:.16,rev:.5,cut:900})},
+  paper:()=>{noise(.16,2500,5200,.09,{type:'bandpass',q:.8});noise(.22,3600,1800,.07,{type:'bandpass',dl:.13});tone(880,1320,.35,.03,'sine',{dl:.05,rev:.7})},
+  click:()=>noise(.03,3000,1500,.06,{type:'bandpass'}),
+  warn:()=>[0,.16,.32].forEach(d=>tone(920,920,.09,.05,'square',{dl:d,cut:2400,rev:.3})),
+  beat:()=>{tone(62,40,.16,.35,'sine');tone(56,36,.18,.26,'sine',{dl:.22})},
+  radio:()=>{noise(.07,2400,2000,.05,{type:'bandpass',q:4});noise(.35,1500,1300,.025,{type:'bandpass',q:6,dl:.08});noise(.05,2600,2200,.05,{type:'bandpass',q:4,dl:.44})},
+  thunder:()=>{noise(.12,3500,600,.22,{rev:.8});noise(2.4,320,38,.55,{rev:.9,dl:.06})},
+  win:()=>[[0,4,7],[5,9,12],[7,11,14],[12,16,19]].forEach((c,i)=>c.forEach(s=>tone(261.6*2**(s/12),261.6*2**(s/12),i===3?1.5:.32,.07,'sawtooth',{dl:i*.24,rev:.7,cut:2600,atk:.02}))),
+  lose:()=>[[0,3,7],[-2,1,5],[-5,-2,2]].forEach((c,i)=>c.forEach(s=>tone(196*2**(s/12),196*2**(s/12),i===2?1.7:.5,.07,'sawtooth',{dl:i*.42,rev:.7,cut:900,atk:.04})))};
+
+/* música: percusión, bajo, cuerdas y metales por capas */
+const ROOT=[45,43,45,40,41,38,43,40,38],MODE=[[0,3,7],[-4,0,3],[-2,2,5],[0,3,7]];
+let mStep=0,mNext=0,mTimer=0,mInt=0,ambN=[];
+const hz=n=>440*2**((n-69)/12);
+function musicStart(){musicStop();if(!ac())return;mStep=0;mNext=AC.currentTime+.1;mTimer=setInterval(musicTick,60);ambience()}
+function musicStop(){clearInterval(mTimer);mTimer=0;ambN.forEach(n=>{try{n.stop()}catch(e){}});ambN=[];if(BUS){BUS.mus.gain.setTargetAtTime(0,AC.currentTime,.15);BUS.amb.gain.setTargetAtTime(0,AC.currentTime,.15)}}
+function musicTick(){if(!G||!AC||!BUS)return;const quiz=G.state!=='play',t=AC.currentTime;
+  BUS.mus.gain.setTargetAtTime(save.mus?(quiz?.42:.8):0,t,.3);BUS.amb.gain.setTargetAtTime(save.snd?(quiz?.4:1):0,t,.3);BUS.lp.frequency.setTargetAtTime(quiz?650:11000,t,.18);
+  const near=G.enemies.filter(e=>e.y>BARR*.55).length,want=G.boss?3.4:quiz?0:clamp(.5+G.enemies.length*.16+near*.4+(G.lives<3?.5:0),0,3);mInt+=(want-mInt)*.05;
+  if(document.hidden||!save.mus){mNext=Math.max(mNext,t+.1);return}
+  const s16=60/(G.boss?126:96+G.li*2)/4;while(mNext<t+.2){beatAt(mStep++,mNext,s16);mNext+=s16}}
+function beatAt(n,t,s){const b=BUS.mus,q=n%16,bar=Math.floor(n/16),r=ROOT[G.li],ch=MODE[Math.floor(bar/2)%4],o={bus:b,at:t};
+  if(n%32===0)for(const c of ch){tone(hz(r+12+c),hz(r+12+c),s*33,.05,'sawtooth',{...o,cut:520+mInt*260,atk:s*6,rev:.5});tone(hz(r+12+c)*1.004,hz(r+12+c)*1.004,s*33,.04,'sawtooth',{...o,cut:480+mInt*220,atk:s*8})}
+  if(q===0||(mInt>.8&&q===10)||(mInt>1.8&&q===6)){tone(92,38,.34,.5,'sine',o);noise(.07,900,120,.12,{...o})}
+  if(mInt>.9&&(q===4||q===12)){noise(.16,2600,900,.13,{...o,type:'bandpass',q:.6,rev:.35});tone(190,120,.09,.09,'triangle',o)}
+  if(mInt>1.3&&q>11&&bar%2)noise(.07,2600,1200,.05+.02*(q-11),{...o,type:'bandpass',q:.6});
+  if(mInt>.6&&n%2===0)noise(.03,9000,7000,q%4===0?.035:.02,{...o,type:'highpass'});
+  if(mInt>1.1&&[0,3,6,8,11,14].includes(q))tone(hz(r-12+ch[0]),hz(r-12+ch[0]),s*1.7,.2,'sawtooth',{...o,cut:300+mInt*170});
+  if(mInt>1.9&&q%4===2){const k=ch[(bar+q)%3];tone(hz(r+24+k),hz(r+24+k),s*1.4,.045,'square',{...o,cut:1500,rev:.4})}
+  if(mInt>2.5&&(q===0||q===7))for(const c of ch)tone(hz(r+c),hz(r+c),s*(q?5:3),.075,'sawtooth',{...o,cut:1300,atk:.02,rev:.4})}
+/* ambiente propio de cada mapa */
+function loop(f,type,q,vol,lfo,depth){const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.value=vol;s.connect(b);b.connect(g);g.connect(BUS.amb);s.start();ambN.push(s);if(lfo){const o=AC.createOscillator(),k=AC.createGain();o.frequency.value=lfo;k.gain.value=depth;o.connect(k);k.connect(b.frequency);o.start();ambN.push(o)}}
+function ambience(){const f=LIGHT[G.li].fx;if(f==='rain'){loop(2600,'bandpass',.4,.2);loop(420,'lowpass',.5,.16)}else loop(f==='snow'?620:380,'bandpass',.9,f==='snow'||f==='dust'?.24:.13,.11,f==='snow'?320:190);if(f==='ember')loop(110,'lowpass',.8,.35,.2,40)}
+function ambTick(dt){if(!AC||!G||!save.snd)return;G.ab=(G.ab||1)-dt;if(G.ab>0)return;const f=LIGHT[G.li].fx,p=rnd(-.8,.8),o={bus:BUS.amb,pan:p,rev:.7};G.ab=rnd(1.2,4);
+  if(f==='leaf'||f==='cloud'){const b=rnd(2300,3400);for(let i=0;i<3;i++)tone(b*rnd(.9,1.1),b*rnd(1.1,1.35),.09,.035,'sine',{...o,dl:i*.13})}
+  else if(f==='fly'||f==='mist'){for(let i=0;i<5;i++)tone(4300,4200,.035,.02,'triangle',{...o,dl:i*.06});if(Math.random()<.35)tone(170,120,.22,.09,'sawtooth',{...o,cut:600,dl:.3})}
+  else if(f==='ember'){for(let i=0;i<4;i++)noise(.03,3000,1500,.09,{...o,type:'bandpass',dl:rnd(0,.5)});G.ab=rnd(.4,1.4)}
+  else if(f==='dust')tone(900,620,.7,.02,'sine',{...o,atk:.1});
+  if(Math.random()<.22)noise(1.3,240,50,.2,{bus:BUS.amb,pan:p,rev:.9})}
 
 /* ---------- estado y medidas ---------- */
 const W=640,MAXL=8;let H=480,BARR=392,SY=440,DPR=2,SC=1;
@@ -874,14 +1281,14 @@ const SLOT=[[0,0],[-28,9],[28,9],[-56,18],[56,18],[-84,27],[84,27],[0,25]];
 
 function startLevel(li){
   closeModal();$('#menu').classList.add('hidden');$('#game').classList.remove('hidden');
-  G={li,t:0,px:W/2,bullets:[],enemies:[],dead:[],scrolls:[],squad:[],parts:[],smoke:[],shells:[],texts:[],fx:[],strikes:[],lives:0,score:0,kills:0,sinceCap:0,capEvery:9,cap:false,scrollOut:false,
+  G={li,t:0,px:W/2,bullets:[],enemies:[],dead:[],scrolls:[],tr:[],hb:0,squad:[],parts:[],smoke:[],shells:[],texts:[],fx:[],strikes:[],lives:0,score:0,kills:0,sinceCap:0,capEvery:9,cap:false,scrollOut:false,
     tier:Math.min(4,1+Math.floor((li+1)/2)),rateMul:1,dmgB:0,pierce:0,art:1,streak:0,sp:1,correct:0,goal:li===8?7:6,state:'play',shake:0,moving:0,flash:0,boss:null,bossDone:false,
     dif:DIF[save.dif]||DIF[1],run:{right:new Set(),wrong:0,ok:0,missed:new Set()}};
   fit();loadScene(li);const n=Math.min(MAXL,4+Math.floor(li/3));for(let i=0;i<n;i++)addSoldier(true);
   $('#lvTitle').textContent=`${li+1}. ${LV[li].n}`;hud();
   const h=$('#hint');h.style.opacity=1;h.textContent='Desliza para mover la escuadra. Dispara sola. Recoge el pergamino del oficial.';clearTimeout(startLevel.t);startLevel.t=setTimeout(()=>h.style.opacity=0,5500);
-  last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
-function stopGame(){cancelAnimationFrame(raf);G=null}
+  last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);musicStart();sfx.radio()}
+function stopGame(){cancelAnimationFrame(raf);musicStop();G=null}
 function addSoldier(q){const i=G.squad.length;if(i>=MAXL)return;const s=SLOT[i];G.squad.push({x:clamp(G.px+s[0],14,W-14),cd:rnd(0,.4),fl:0,rc:0,ph:Math.random()*6});G.lives=G.squad.length;if(!q){dust(G.squad[i].x,SY+12,8);txt(G.squad[i].x,SY-40,'+1 soldado','#dcf0a0')}hud()}
 function loseSoldier(){if(!G.squad.length)return;const s=G.squad.pop();G.lives=G.squad.length;dust(s.x,SY+8,16);txt(s.x,SY-40,'-1 soldado','#ffb3a3');G.shake=.35;sfx.bad();hud()}
 function hud(){if(!G)return;$('#hSquad').innerHTML=Array.from({length:MAXL},(_,i)=>`<i class="${i<G.lives?'on':''}"></i>`).join('');$('#hSquad').setAttribute('aria-label',G.lives+' soldados');$('#hScore').textContent=G.score;
@@ -889,7 +1296,7 @@ function hud(){if(!G)return;$('#hSquad').innerHTML=Array.from({length:MAXL},(_,i
 function txt(x,y,s,c){G.texts.push({x,y,s,c,t:1.1})}
 function dust(x,y,n,c){for(let i=0;i<n;i++)G.smoke.push({x:x+rnd(-8,8),y:y+rnd(-4,4),vx:rnd(-26,26),vy:rnd(-22,-4),r:rnd(4,9),g:rnd(12,24),t:rnd(.4,.9),T:.9,c:c||L().dust})}
 function spark(x,y,n,c,v){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-1,1)*(v||120),vy:rnd(-1.2,.3)*(v||120),t:rnd(.15,.45),c})}
-function frame(t){if(!G)return;const dt=Math.min(.033,(t-last)/1000);last=t;if(G.state==='play')update(dt);ambient(dt);draw(t);raf=requestAnimationFrame(frame)}
+function frame(t){if(!G)return;if(G.state==='play')tuneQ(t-last);const dt=Math.min(.033,(t-last)/1000);last=t;if(G.state==='play')update(dt);ambient(dt);draw(t);raf=requestAnimationFrame(frame)}
 
 /* ---------- lógica ---------- */
 function spawn(type){const b=ET[type],li=G.li,hm=(1+li*.09+G.t/100*.3)*G.dif[2],el=[.68,.62,.76][li]||.85;
@@ -902,10 +1309,10 @@ function shoot(x,y,a){const w=WP[G.tier],v=620*VS();G.bullets.push({x,y,vx:Math.
 const BIG=()=>H>700?1.28:1;
 const eyc=e=>e.y+14-ET[e.type].sh*.5*depth(e.y)*BIG();
 function hurt(e,d){if(e.hp<=0)return;e.hp-=d;e.fl=e.type==='boss'?.03:.08;e.kb=e.type==='boss'?0:Math.min(9,e.kb+3);if(e.hp<=0)kill(e)}
-function explode(x,y,dmg,R,big){R=R||46;G.fx.push({x,y,t:.5,T:.5,R:big?R*1.1:R});G.flash=big?.12:0;sfx[big?'boom':'down']();if(big)G.shake=Math.max(G.shake,.3);
+function explode(x,y,dmg,R,big){R=R||46;G.fx.push({x,y,t:.5,T:.5,R:big?R*1.1:R});G.flash=big?.12:0;sfx[big?'boom':'small'](x);if(big)G.shake=Math.max(G.shake,.3);
   spark(x,y,big?22:9,'#ffcf6b',big?260:170);for(let i=0;i<(big?12:5);i++)G.smoke.push({x:x+rnd(-12,12),y:y+rnd(-10,8),vx:rnd(-24,24),vy:rnd(-46,-12),r:rnd(8,16),g:rnd(18,36),t:rnd(.7,1.5),T:1.5,c:'60,54,46'});
   crater(x,y+8,big?26:13);for(const e of G.enemies)if(e.hp>0&&(e.x-x)**2+(eyc(e)-y)**2<(R+e.r*.4)**2)hurt(e,e.type==='boss'?dmg*1.6:dmg)}
-function kill(e){G.score+=e.pts;G.kills++;G.dead.push({x:e.x,y:e.y,type:e.type,ph:e.ph,t:e.type==='boss'?1.6:.9,T:e.type==='boss'?1.6:.9,d:Math.random()<.5?-1:1});dust(e.x,e.y+10,5);sfx.down();
+function kill(e){G.score+=e.pts;G.kills++;G.dead.push({x:e.x,y:e.y,type:e.type,ph:e.ph,t:e.type==='boss'?1.6:.9,T:e.type==='boss'?1.6:.9,d:Math.random()<.5?-1:1});dust(e.x,e.y+10,5);sfx.down(e.x);
   if(e.type==='off'||e.type==='boss'){if(e.type==='boss'){G.boss=null;G.bossDone=true;explode(e.x,e.y-30,30,120,true);hud()}else G.cap=false;G.scrolls.push({x:clamp(e.x,30,W-30),y:e.y});G.scrollOut=true;sfx.paper()}else G.sinceCap++}
 function artillery(){if(!G||G.state!=='play'||!G.art)return;G.art--;hud();sfx.whistle();
   const es=shuffle(G.enemies.filter(e=>e.hp>0&&e.y>10)).slice(0,5);for(let i=0;i<6;i++){const e=es[i];G.strikes.push({x:e?e.x:rnd(60,W-60),y:e?eyc(e)+e.sp*.5:rnd(.2,.8)*BARR,t:.5+i*.13,T:.5+i*.13})}}
@@ -916,7 +1323,7 @@ function update(dt){
   G.moving=Math.abs(G.px-(G.pp===undefined?G.px:G.pp))>.6?1:Math.max(0,G.moving-dt*5);G.pp=G.px;
   const w=WP[G.tier],rate=w.rate*G.rateMul;
   G.squad.forEach((s,i)=>{const sl=SLOT[i],tx=clamp(G.px+sl[0],14,W-14);s.x+=(tx-s.x)*Math.min(1,dt*10);s.fl=Math.max(0,s.fl-dt);s.rc=Math.max(0,s.rc-dt*6);
-    s.cd-=dt;if(s.cd<=0){const [mx,my]=muzzle(s,i);shoot(mx,my,G.tier===4?rnd(-.05,.05):0);s.fl=.06;s.rc=1;s.cd=rate*rnd(.9,1.1);if(i===0)sfx.shot();
+    s.cd-=dt;if(s.cd<=0){const [mx,my]=muzzle(s,i);shoot(mx,my,G.tier===4?rnd(-.05,.05):0);s.fl=.06;s.rc=1;s.cd=rate*rnd(.9,1.1);if(i===0||(i<3&&Math.random()<.35))sfx.shot(G.tier,s.x);
       if(G.shells.length<50)G.shells.push({x:mx+3,y:my+16,vx:rnd(30,70),vy:rnd(-90,-50),t:.5,a:rnd(0,6)})}});
   /* jefe final: solo en el último nivel, custodia el último pergamino */
   if(G.li===8&&!G.bossDone&&!G.boss&&G.correct>=G.goal-1){G.boss=spawn('boss');G.cap=false;hud();sfx.thunder();txt(W/2,H*.3,'Llega el comandante','#ffd9a0')}
@@ -926,7 +1333,7 @@ function update(dt){
   for(const b of G.bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;
     for(const e of G.enemies){if(e.hp<=0||b.dead||b.hit.includes(e))continue;const d=depth(e.y)*BIG();
       if((b.x-e.x)**2+((b.y-eyc(e))/1.5)**2<(e.r*d+4)**2){b.hit.push(e);spark(b.x,b.y,2,'#ffe3a0',90);
-        if(b.exp){explode(b.x,b.y,b.dmg);b.dead=true}else{sfx.hit();hurt(e,b.dmg);if(b.pierce<=0)b.dead=true;else b.pierce--}}}}
+        if(b.exp){explode(b.x,b.y,b.dmg);b.dead=true}else{sfx[e.type==='hvy'||e.type==='boss'?'shield':'hit'](b.x);hurt(e,b.dmg);if(b.pierce<=0)b.dead=true;else b.pierce--}}}}
   G.bullets=G.bullets.filter(b=>!b.dead&&b.y>-20&&b.x>-20&&b.x<W+20);
   for(const e of G.enemies){if(e.hp<=0)continue;const d=depth(e.y);
     if(e.type==='boss'){bossMove(e,dt);continue}
@@ -935,7 +1342,13 @@ function update(dt){
   G.enemies=G.enemies.filter(e=>e.hp>0);
   for(const s of G.scrolls){s.y+=52*VS()*dt;const near=G.squad.some(q=>Math.abs(q.x-s.x)<30);
     if(s.y>=BARR-6&&near){s.got=true;sfx.paper();ask()}else if(s.y>BARR+16){s.lost=true;G.scrollOut=false;G.sinceCap=Math.floor(G.capEvery*.5)}}
-  G.scrolls=G.scrolls.filter(s=>!s.got&&!s.lost)}
+  G.scrolls=G.scrolls.filter(s=>!s.got&&!s.lost);
+  /* fuego enemigo contra los sacos: da vida a la escena, no quita soldados */
+  for(const e of G.enemies)if((e.type==='inf'||e.type==='run')&&e.y>BARR*.12&&e.y<BARR*.85&&Math.random()<dt*.34){const h=ET[e.type].sh*depth(e.y)*BIG(),x=clamp(e.x+rnd(-70,70),8,W-8);e.mz=.07;G.tr.push({x:e.x+h*.1,y:e.y+14-h*.55,tx:x,ty:BARR-rnd(-6,18),t:0,d:.11+.16*(1-e.y/BARR)});sfx.enemy(e.x)}
+  for(const q of G.tr){q.t+=dt;if(q.t>=q.d){spark(q.tx,q.ty,3,'#ffd9a0',80);dust(q.tx,q.ty,1);sfx.bag(q.tx)}}G.tr=G.tr.filter(q=>q.t<q.d);
+  /* latido cuando quedan uno o dos soldados */
+  if(G.lives<3){G.hb-=dt;if(G.hb<=0){G.hb=.95;sfx.beat()}}
+  ambTick(dt)}
 function bossMove(e,dt){const ty=BARR*.42;e.fl=Math.max(0,e.fl-dt);e.ph+=dt*3;if(e.y<ty)e.y+=e.sp*VS()*1.6*dt;else e.x=W/2+Math.sin((e.ln+=dt*.55))*W*.33;
   $('#boss i').style.width=100*Math.max(0,e.hp/e.hpMax)+'%';
   e.aim-=dt;if(e.aim<=1.15&&!e.tx){e.tx=clamp(G.px+rnd(-20,20),20,W-20);sfx.warn()}
@@ -947,7 +1360,7 @@ function pickQuestion(li){const p=[];LV[li].qs.forEach((q,i)=>{if(G.run.right.ha
 function resume(){closeModal();if(!G)return;G.state='play';last=performance.now()}
 function award(){G.correct++;G.streak++;G.score+=100+50*Math.min(4,G.streak-1);if(G.streak%3===0&&G.art<3)G.art++}
 function ask(){G.state='quiz';G.scrollOut=false;G.sinceCap=0;keys.left=keys.right=false;const li=G.li,qi=pickQuestion(li),q=LV[li].qs[qi];
-  askUI({tag:`Pergamino ${Math.min(G.correct+1,G.goal)} de ${G.goal} · ${esc(LV[li].n)}`,q:q.q,answers:q.a,expl:q.e,extraOk:'Eliges una mejora.'+(G.streak>=2?' Llevas '+(G.streak+1)+' seguidas.':''),extraBad:'Pierdes un soldado. '+refQ(li,q)},r=>{
+  askUI({k:li+'-'+qi,n:G.streak,tag:`Pergamino ${Math.min(G.correct+1,G.goal)} de ${G.goal} · ${esc(LV[li].n)}`,q:q.q,answers:q.a,expl:q.e,extraOk:'Eliges una mejora.'+(G.streak>=2?' Llevas '+(G.streak+1)+' seguidas.':''),extraBad:'Pierdes un soldado. '+refQ(li,q)},r=>{
     record(li,qi,r);if(!G)return;
     if(r){G.run.ok++;G.run.right.add(qi);award();hud();upgrades()}
     else{G.run.wrong++;G.streak=0;G.run.missed.add(li+'-'+q.c);loseSoldier();if(G.lives<=0){G.state='over';G.enemies=[];G.boss=null;G.bossDone=false;lose()}else resume()}})}
@@ -957,7 +1370,7 @@ function upgrades(){const ok=UPG.filter(u=>u.ok(G));let o=shuffle(ok).slice(0,3)
   $$('#modalBox .opt').forEach((b,i)=>b.onclick=()=>pick(i));onKey=e=>{if(+e.key>=1)pick(+e.key-1)}}
 
 /* ---------- derrota, repaso y victoria ---------- */
-function lose(){hud();modal('<h2>La escuadra ha caído</h2><p>Recluta de nuevo leyendo fichas de lo que más te cuesta: un soldado por ficha, hasta tres. Conservas el arma y las mejoras.</p>'+btns(['rv','Ir a la sala de repaso'],['mn','Salir al menú','g']));$('#rv').onclick=startReview;$('#mn').onclick=home}
+function lose(){hud();sfx.lose();modal('<h2>La escuadra ha caído</h2><p>Recluta de nuevo leyendo fichas de lo que más te cuesta: un soldado por ficha, hasta tres. Conservas el arma y las mejoras.</p>'+btns(['rv','Ir a la sala de repaso'],['mn','Salir al menú','g']));$('#rv').onclick=startReview;$('#mn').onclick=home}
 function startReview(){const li=G.li,o=[],add=k=>{if(!o.includes(k))o.push(k)};[...G.run.missed].forEach(add);weakCards().forEach(add);shuffle(LV[li].cards.map((_,i)=>li+'-'+i)).forEach(add);const q=o.slice(0,3);let i=0;
   const back=()=>{G.enemies=[];G.scrolls=[];G.bullets=[];G.strikes=[];G.scrollOut=false;G.cap=false;G.boss=null;if(G.li===8&&G.correct>=G.goal-1)G.bossDone=false;hud();resume()};
   const show=()=>{modal(`<div class="tag">Sala de repaso · ficha ${i+1} de ${q.length}</div>${cardHTML(q[i],true)}<div class="row"><button class="btn" id="ok" disabled></button>${G.lives>0?'<button class="btn g" id="bk">Volver al combate</button>':''}</div>`);
@@ -969,7 +1382,7 @@ function win(){G.state='won';sfx.win();const r=G.run,st=r.wrong===0?3:r.wrong<=2
   if(l)$('#cs').onclick=()=>{home();cases()};else $('#nx').onclick=()=>startLevel(li+1);$('#rp').onclick=()=>startLevel(li);$('#mn').onclick=home}
 
 /* ---------- pausa y controles ---------- */
-function pause(){if(!G||G.state!=='play')return;G.state='paused';modal('<h2>Pausa</h2>'+btns(['rs','Continuar'],['lb','Ver fichas','g'],['mn','Salir al menú','g']));$('#rs').onclick=resume;$('#lb').onclick=()=>library(()=>{closeModal();G.state='play';pause()});$('#mn').onclick=home;onKey=e=>{if(e.key==='Escape'||e.key==='p')resume()}}
+function pause(){if(!G||G.state!=='play')return;G.state='paused';modal('<h2>Pausa</h2>'+btns(['rs','Continuar'],['lb','Ver fichas','g'],['sn','Efectos: '+(save.snd?'sí':'no'),'g'],['ms','Música: '+(save.mus?'sí':'no'),'g'],['mn','Salir al menú','g']));$('#rs').onclick=resume;$('#sn').onclick=e=>{save.snd=save.snd?0:1;persist();e.target.textContent='Efectos: '+(save.snd?'sí':'no');sfx.click()};$('#ms').onclick=e=>{save.mus=save.mus?0:1;persist();e.target.textContent='Música: '+(save.mus?'sí':'no');if(save.mus)musicStart()};$('#lb').onclick=()=>library(()=>{closeModal();G.state='play';pause()});$('#mn').onclick=home;onKey=e=>{if(e.key==='Escape'||e.key==='p')resume()}}
 const setX=x=>{if(!G)return;const r=cv.getBoundingClientRect();G.px=clamp((x-r.left)*W/r.width,14,W-14)};
 /* el dedo mueve la escuadra de forma relativa: no hace falta taparla */
 let tx0=null,px0=0;
@@ -984,29 +1397,75 @@ document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowl
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 addEventListener('resize',()=>{if(G)fit()});
 
+/* ---------- fondo vivo con WebGL: agua, vegetación al viento, sombras de nubes, bruma y relieve que reacciona a la luz ----------
+   m#.jpg es la máscara: rojo = agua, verde = vegetación. Si WebGL no está disponible se usa la imagen fija. */
+const VSH='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FSH=`precision mediump float;varying vec2 u;uniform sampler2D T,M;uniform vec4 C;uniform vec2 S,X;uniform float t,cl,hz,wt;uniform vec3 hc,sp;uniform vec4 L[6];uniform vec3 K[6];
+float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.35);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float f3(vec2 p){return n(p)*.55+n(p*2.1+3.)*.3+n(p*4.3+7.)*.15;}
+float lm(vec2 q){return dot(texture2D(T,q).rgb,vec3(.3,.55,.15));}
+void main(){vec2 w=u*S,q=C.xy+u*C.zw;vec3 m=texture2D(M,q).rgb;
+float g=.6+.6*n(vec2(t*.25,u.y*2.+u.x));
+q.x+=sin(t*1.7+w.y*.045+w.x*.02)*.0021*m.g*g;q.y+=cos(t*1.3+w.x*.05)*.0008*m.g;
+vec2 r=vec2(n(w*vec2(.03,.085)+vec2(t*.35,t*.5)),n(w*vec2(.035,.09)-vec2(t*.3,t*.42)))-.5;q+=r*.011*m.r;
+vec3 c=texture2D(T,q).rgb;
+float gl=pow(n(w*vec2(.07,.34)+vec2(t*.5,-t*.7))*n(w*vec2(.055,.27)-vec2(t*.42,t*.35)+9.),4.);c+=sp*gl*2.6*m.r*m.r;
+c*=1.-cl*smoothstep(.42,.72,f3(w*.0052+vec2(t*.018,t*.007)));
+vec3 nr=vec3(lm(q-vec2(X.x,0.))-lm(q+vec2(X.x,0.)),lm(q-vec2(0.,X.y))-lm(q+vec2(0.,X.y)),.16);nr=normalize(nr);
+vec3 li=vec3(0.);for(int i=0;i<6;i++){vec2 d=L[i].xy-w;d.y*=1.55;float a=max(0.,1.-length(d)/max(1.,L[i].z));li+=K[i]*a*a*(.35+1.3*max(0.,dot(nr,normalize(vec3(d,L[i].z*.32)))));}
+c+=(c*1.7+.05)*li;
+float y=1.-u.y;float fg=smoothstep(.45,1.,y)*hz*(.55+.75*f3(w*vec2(.004,.012)+vec2(t*.05,0.)));c=mix(c,hc,clamp(fg,0.,.85));
+gl_FragColor=vec4(c,1.);}`;
+/* calidad automática: si el dispositivo no llega, baja la resolución del fondo y, en último caso, usa la imagen fija */
+let QL=1,qa=16,qn=0;
+function tuneQ(ms){if(ms>200)return;qa+=(ms-qa)*.05;if(++qn<90||qa<27)return;qn=0;qa=16;if(QL>.8)QL=.65;else if(QL>.5)QL=.42;else glBad=true}
+let GLC=null,gl=null,PR=null,UN={},TX={},glBad=false;
+function glInit(){if(gl||glBad)return gl;try{GLC=document.createElement('canvas');gl=GLC.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!gl)throw 0;
+    const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+    PR=gl.createProgram();gl.attachShader(PR,sh(gl.VERTEX_SHADER,VSH));gl.attachShader(PR,sh(gl.FRAGMENT_SHADER,FSH));gl.linkProgram(PR);if(!gl.getProgramParameter(PR,gl.LINK_STATUS))throw 0;gl.useProgram(PR);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(PR,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    for(const k of ['T','M','C','S','X','t','cl','hz','hc','sp','L','K'])UN[k]=gl.getUniformLocation(PR,k);
+    GLC.addEventListener('webglcontextlost',()=>{glBad=true;gl=null})}catch(e){glBad=true;gl=null}return gl}
+function tex(unit,im){const o=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,o);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return o}
+const rgb=s=>s.split(',').map(v=>v/255);
+/* devuelve true si ha pintado el fondo vivo */
+function liveBG(t){const b=IMG['bg'+G.li],m=IMG['m'+G.li];if(glBad||!b||!m||!b.naturalWidth||!m.naturalWidth||!glInit())return false;
+  try{if(TX.li!==G.li){if(TX.a){gl.deleteTexture(TX.a);gl.deleteTexture(TX.b)}TX={li:G.li,a:tex(0,b),b:tex(1,m)};gl.uniform1i(UN.T,0);gl.uniform1i(UN.M,1)}
+    const q=Math.min(DPR,1.5)*QL,w=Math.round(W*q),h=Math.round(H*q);if(GLC.width!==w||GLC.height!==h){GLC.width=w;GLC.height=h}gl.viewport(0,0,w,h);
+    const s=Math.max(W/b.naturalWidth,H/b.naturalHeight),iw=b.naturalWidth*s,ih=b.naturalHeight*s,x=(W-iw)/2,y=(H-ih)*.96,l=L();
+    gl.uniform4f(UN.C,-x/iw,-y/ih,W/iw,H/ih);gl.uniform2f(UN.S,W,H);gl.uniform2f(UN.X,1.6/iw,1.6/ih);gl.uniform1f(UN.t,calm?0:t*.001);gl.uniform1f(UN.cl,l.cl||0);gl.uniform1f(UN.hz,l.hz||0);gl.uniform3fv(UN.hc,rgb(l.hc||'200,200,200'));gl.uniform3fv(UN.sp,rgb(l.sp||'200,220,235'));
+    const P=new Float32Array(24),K=new Float32Array(18);let n=0;const add=(a,c,r,k,v)=>{if(n>5)return;P.set([a,c,r,0],n*4);K.set([k[0]*v,k[1]*v,k[2]*v],n*3);n++},N=l.night?1.5:.75;
+    for(const f of G.fx.slice(-3))add(f.x,f.y,f.R*4.2,[1,.55,.2],1.5*N*Math.max(0,f.t/f.T));
+    for(const c of G.scrolls)add(c.x,c.y+14,120,[1,.75,.3],.6*N);
+    const S=G.squad.filter(z=>z.fl>0);if(S.length){const ax=S.reduce((a,z)=>a+z.x,0)/S.length;add(ax,BARR-26,190,[1,.7,.32],.75*N*Math.min(1,.5+S.length*.2))}
+    if(bolt>0)add(W*.7,H*.1,H*1.6,[.6,.72,1],1.3*Math.abs(Math.sin(bolt*24)));
+    gl.uniform4fv(UN.L,P);gl.uniform3fv(UN.K,K);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cx.drawImage(GLC,0,0,W,H);return true}
+  catch(e){glBad=true;return false}}
+
 /* ---------- luz y ambiente de cada nivel ----------
    tint: color de la luz sobre los personajes · rim: contraluz · fx: clima · po: lagunas [x,y,rx,ry] relativas a la imagen */
 const P1=[[.525,.405,.215,.115],[.5,.585,.235,.055]];
 const LIGHT=[
- {tint:'#fff3df',rim:'#fff0c4',dust:'176,158,128',fx:'leaf',sh:.34},
- {tint:'#ffdcc0',rim:'#ffd9a8',dust:'186,122,84',fx:'dust',sh:.36,po:P1},
- {tint:'#fff0d2',rim:'#fff1c8',dust:'196,176,132',fx:'dust',sh:.34,po:P1},
- {tint:'#e3eeff',rim:'#ffffff',dust:'236,244,252',fx:'snow',sh:.24},
- {tint:'#cdd9b0',rim:'#dfeeb4',dust:'112,116,78',fx:'fly',sh:.42},
- {tint:'#ffd8c4',rim:'#ffc79a',dust:'120,102,92',fx:'ember',sh:.42},
- {tint:'#f7ffe2',rim:'#fbffd0',dust:'150,158,104',fx:'cloud',sh:.32,po:P1},
- {tint:'#93abe4',rim:'#cfe0ff',dust:'92,112,158',fx:'mist',sh:.42,po:P1,night:1},
- {tint:'#9db0e6',rim:'#d8e4ff',dust:'120,136,176',fx:'rain',sh:.42,po:[[.505,.455,.27,.17]],night:1}];
+ {cl:.18,hz:.32,hc:'206,196,170',tint:'#fff3df',rim:'#fff0c4',dust:'176,158,128',fx:'leaf',sh:.34},
+ {cl:.22,hz:.42,hc:'226,196,172',tint:'#ffdcc0',rim:'#ffd9a8',dust:'186,122,84',fx:'dust',sh:.36,po:P1},
+ {cl:.2,hz:.42,hc:'226,212,182',tint:'#fff0d2',rim:'#fff1c8',dust:'196,176,132',fx:'dust',sh:.34,po:P1},
+ {cl:.12,hz:.5,hc:'226,238,248',tint:'#e3eeff',rim:'#ffffff',dust:'236,244,252',fx:'snow',sh:.24},
+ {cl:.14,hz:.55,hc:'120,136,104',sp:'170,190,140',tint:'#cdd9b0',rim:'#dfeeb4',dust:'112,116,78',fx:'fly',sh:.42},
+ {cl:.16,hz:.5,hc:'150,124,112',sp:'255,170,110',tint:'#ffd8c4',rim:'#ffc79a',dust:'120,102,92',fx:'ember',sh:.42},
+ {cl:.3,hz:.38,hc:'222,232,206',tint:'#f7ffe2',rim:'#fbffd0',dust:'150,158,104',fx:'cloud',sh:.32,po:P1},
+ {cl:.16,hz:.55,hc:'120,148,204',sp:'190,212,255',tint:'#93abe4',rim:'#cfe0ff',dust:'92,112,158',fx:'mist',sh:.42,po:P1,night:1},
+ {cl:.12,hz:.5,hc:'98,118,168',sp:'190,212,255',tint:'#9db0e6',rim:'#d8e4ff',dust:'120,136,176',fx:'rain',sh:.42,po:[[.505,.455,.27,.17]],night:1}];
 const L=()=>LIGHT[G?G.li:0];
 const IMG={},SP={};let BGc=null,DEC=null,VIG=null,AMB=[],PND=[],bolt=0;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 function img(n,ext){if(!IMG[n]){const i=IMG[n]=new Image();i.onload=()=>{if(G)prepare()};i.src='img/'+n+'.'+(ext||'webp')}return IMG[n]}
 const NAMES=['sol','inf','hvy','run','off','boss','scroll','barr'];
-function loadScene(li){NAMES.forEach(n=>img(n));img('bg'+li,'jpg');AMB=[];const k={leaf:26,dust:34,snow:90,fly:26,ember:44,cloud:0,mist:0,rain:110}[L().fx];for(let i=0;i<k;i++)AMB.push({x:rnd(0,W),y:rnd(0,H),z:rnd(.4,1),p:rnd(0,6)});prepare()}
+function loadScene(li){NAMES.forEach(n=>img(n));img('bg'+li,'jpg');img('m'+li,'jpg');AMB=[];const k={leaf:26,dust:34,snow:90,fly:26,ember:44,cloud:0,mist:0,rain:110}[L().fx];for(let i=0;i<k;i++)AMB.push({x:rnd(0,W),y:rnd(0,H),z:rnd(.4,1),p:rnd(0,6)});prepare()}
 /* tiñe un sprite con la luz del nivel y prepara silueta blanca, sombra y contraluz */
-function bake(n){const i=img(n);if(!i.complete||!i.naturalWidth)return null;const w=i.naturalWidth,h=i.naturalHeight,p=6;
+function bake(n){const i=img(n);if(!i.complete||!i.naturalWidth)return null;const w=i.naturalWidth,h=i.naturalHeight,p=10;
   const sil=c=>{const k=mk(w,h),g=k.getContext('2d');g.drawImage(i,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,w,h);return k};
-  const o=mk(w+p*2,h+p*2),g=o.getContext('2d'),r=sil(L().rim);g.globalAlpha=n==='barr'?0:n==='sol'?.55:.75;const d=h>150?3:2;g.drawImage(r,p-d,p-d*.8);g.drawImage(r,p+d*.6,p-d);g.globalAlpha=1;
+  const o=mk(w+p*2,h+p*2),g=o.getContext('2d'),r=sil(L().rim);g.globalAlpha=n==='barr'?0:n==='sol'?.55:.75;const d=h/95;g.drawImage(r,p-d,p-d*.8);g.drawImage(r,p+d*.6,p-d);g.globalAlpha=1;
   const t=mk(w,h),q=t.getContext('2d');q.drawImage(i,0,0);q.globalCompositeOperation='multiply';q.fillStyle=L().tint;q.fillRect(0,0,w,h);q.globalCompositeOperation='destination-in';q.drawImage(i,0,0);g.drawImage(t,p,p);
   const wh=mk(w+p*2,h+p*2);wh.getContext('2d').drawImage(sil('#fff'),p,p);return {c:o,wh,sh:sil('#0b0d06'),w,h,p}}
 function prepare(){if(!G)return;for(const n of NAMES)SP[n]=bake(n);
@@ -1044,7 +1503,8 @@ function ambient(dt){const f=L().fx;for(const a of AMB){a.p+=dt*2;
   for(const p of G.smoke){p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.g*dt;p.vx*=1-dt*1.5;p.t-=dt}G.smoke=G.smoke.filter(p=>p.t>0);if(G.smoke.length>160)G.smoke.splice(0,G.smoke.length-160);
   for(const p of G.shells){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.a+=dt*18;p.t-=dt}G.shells=G.shells.filter(p=>p.t>0);
   for(const l of ['dead','fx','texts']){for(const d of G[l])d.t-=dt;G[l]=G[l].filter(d=>d.t>0)}for(const x of G.texts)x.y-=24*dt}
-function weather(t){const f=L().fx;
+function birds(t){if(calm||L().night||!['leaf','cloud','dust','snow'].includes(L().fx))return;const c=(t*.001)%26;if(c>13)return;cx.strokeStyle='rgba(30,30,24,.55)';cx.lineWidth=1.7;for(let i=0;i<5;i++){const x=-60+c*60-Math.abs(i-2)*17,y=H*.13+(i-2)*13+Math.sin(c+i)*6,w=6+3*Math.sin(t*.013+i*1.3);cx.beginPath();cx.moveTo(x-7,y-w*.6);cx.quadraticCurveTo(x-2,y-2,x,y+1);cx.quadraticCurveTo(x+2,y-2,x+7,y-w*.6);cx.stroke()}}
+function weather(t){birds(t);const f=L().fx;
   if(f==='rain'){cx.strokeStyle='rgba(190,208,245,.4)';cx.lineWidth=1.1;cx.beginPath();for(const a of AMB){cx.moveTo(a.x,a.y);cx.lineTo(a.x+3*a.z,a.y-17*a.z)}cx.stroke();cx.strokeStyle='rgba(200,215,250,.35)';for(let i=0;i<14;i++){const p=(t*.002+i*.37)%1,x=(i*97+Math.floor(t*.002+i*.37)*53)%W,y=(i*61+Math.floor(t*.002+i*.37)*37)%H;cx.globalAlpha=1-p;cx.beginPath();cx.ellipse(x,y,p*7,p*3,0,0,7);cx.stroke()}cx.globalAlpha=1}
   else if(f==='snow'){cx.fillStyle='#fff';for(const a of AMB){cx.globalAlpha=.5+.4*a.z;cx.beginPath();cx.arc(a.x,a.y,.8+1.7*a.z,0,7);cx.fill()}cx.globalAlpha=1}
   else if(f==='leaf'){for(const a of AMB){cx.save();cx.translate(a.x,a.y);cx.rotate(a.p);cx.fillStyle=['#b9742c','#8d9a3e','#c79a3a'][Math.floor(a.z*10)%3];cx.globalAlpha=.85;cx.beginPath();cx.ellipse(0,0,4.5*a.z,2*a.z*(.4+.6*Math.abs(Math.cos(a.p))),0,0,7);cx.fill();cx.restore()}}
@@ -1052,13 +1512,15 @@ function weather(t){const f=L().fx;
   else if(f==='dust'){cx.fillStyle='rgb('+L().dust+')';for(const a of AMB){cx.globalAlpha=.35*a.z;cx.fillRect(a.x,a.y,5*a.z,1.2)}cx.globalAlpha=1}
   if(f==='mist'||f==='fly'||f==='cloud'){const c=f==='cloud'?'20,30,8':f==='fly'?'150,165,120':'150,175,225';for(let i=0;i<5;i++){const x=((t*.012*(1+i*.23)+i*190)%(W+460))-230,y=H*(.15+.19*i);cx.globalAlpha=f==='cloud'?.5:.42;cx.drawImage(puff(c),x-230,y-90,460,180)}cx.globalAlpha=1}}
 function draw(t){if(!G)return;cx.save();cx.fillStyle='#12150d';cx.fillRect(0,0,W,H);if(G.shake>0&&!calm){const m=G.shake*12;cx.translate(rnd(-m,m),rnd(-m,m))}
-  if(BGc)cx.drawImage(BGc,0,0,W,H);if(DEC)cx.drawImage(DEC,0,0,W,H);
+  const live=liveBG(t);if(!live&&BGc)cx.drawImage(BGc,0,0,W,H);if(DEC)cx.drawImage(DEC,0,0,W,H);
   /* brillo del agua */
-  if(PND.length){cx.globalCompositeOperation='lighter';for(const p of PND)for(let i=0;i<5;i++){cx.globalAlpha=.1+.07*Math.sin(t*.0016+i*2);cx.fillStyle='#dff0ff';cx.beginPath();cx.ellipse(p[0]+Math.sin(i*3.1+t*.0003)*p[2]*.45,p[1]+Math.sin(i*5.3)*p[3]*.42,p[2]*.16,1.1,0,0,7);cx.fill()}cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
+  if(PND.length&&!live){cx.globalCompositeOperation='lighter';for(const p of PND)for(let i=0;i<5;i++){cx.globalAlpha=.1+.07*Math.sin(t*.0016+i*2);cx.fillStyle='#dff0ff';cx.beginPath();cx.ellipse(p[0]+Math.sin(i*3.1+t*.0003)*p[2]*.45,p[1]+Math.sin(i*5.3)*p[3]*.42,p[2]*.16,1.1,0,0,7);cx.fill()}cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
   for(const s of G.strikes){const k=1-s.t/s.T;cx.strokeStyle='#ffd9a0';cx.globalAlpha=.4+.5*k;cx.lineWidth=2;cx.beginPath();cx.ellipse(s.x,s.y+8,44*(1.5-k*.8),20*(1.5-k*.8),0,0,7);cx.stroke();cx.globalAlpha=1}
   for(const d of G.dead){const k=1-d.t/d.T,f=Math.min(1,k*2.6);cx.globalAlpha=Math.min(1,d.t/d.T*2.2);figure(d.type,d.x,d.y+14,ET[d.type].sh*depth(d.y)*BIG(),{fall:1,rot:d.d*f*f*1.45,ph:d.ph});cx.globalAlpha=1}
   for(const e of G.enemies.slice().sort((a,b)=>a.y-b.y))drawEnemy(e,t);
   const B=G.boss;if(B&&B.tx){const k=1-Math.max(0,B.aim)/1.15;cx.strokeStyle=`rgba(255,50,30,${.35+.5*k})`;cx.lineWidth=1.5+2*k;cx.beginPath();cx.moveTo(B.x+14,B.y-70);cx.lineTo(B.tx,SY);cx.stroke();cx.beginPath();cx.ellipse(B.tx,SY+10,24,9,0,0,7);cx.stroke()}
+  cx.globalCompositeOperation='lighter';for(const e of G.enemies)if(e.mz>0){const h=ET[e.type].sh*depth(e.y)*BIG();glow(e.x+h*.12,e.y+14-h*.52,h*.32,'255,180,80',.9);e.mz-=.016}
+  for(const q of G.tr){const k=q.t/q.d,k0=Math.max(0,k-.22),X=v=>q.x+(q.tx-q.x)*v,Y=v=>q.y+(q.ty-q.y)*v;cx.strokeStyle='rgba(255,120,70,.8)';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(X(k),Y(k));cx.lineTo(X(k0),Y(k0));cx.stroke()}cx.globalCompositeOperation='source-over';
   for(const s of G.scrolls){const q=SP.scroll,y=s.y+Math.sin(t*.006)*3;cx.globalCompositeOperation='lighter';glow(s.x,y,44+5*Math.sin(t*.008),'255,205,90',.75);cx.globalCompositeOperation='source-over';if(q){const w=46;cx.drawImage(q.c,s.x-w/2,y-w*.36,w,w*q.c.height/q.c.width)}}
   cx.globalCompositeOperation='lighter';cx.lineCap='round';for(const b of G.bullets){const lx=b.x-b.vx*.036,ly=b.y-b.vy*.036;cx.strokeStyle=b.exp?'rgba(255,130,40,.45)':'rgba(255,190,80,.4)';cx.lineWidth=b.exp?7:4;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(lx,ly);cx.stroke();cx.strokeStyle='#fff3cf';cx.lineWidth=b.exp?3:1.5;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo((b.x+lx)/2,(b.y+ly)/2);cx.stroke()}cx.globalCompositeOperation='source-over';
   /* barricada */

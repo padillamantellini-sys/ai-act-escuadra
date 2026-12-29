@@ -8,5 +8,6 @@ jobs:
       - run: python3 build.py
       - name: dist debe estar actualizado
         run: git diff --exit-code dist
+      - run: node tests/contenido.js
       - run: pip install playwright && playwright install --with-deps chromium
       - run: python3 tests/bot_dificultad.py

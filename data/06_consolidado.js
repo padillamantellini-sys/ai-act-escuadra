@@ -23,6 +23,7 @@ const FIX6={
 "6-7":{e:"Art. 3, punto 14 ter, que remite a la Recomendación (UE) 2025/1099."},
 "6-22":{e:"El Reglamento remite a la Recomendación (UE) 2025/1099 (art. 3, punto 14 ter). Las cifras son las que recoge la Guía 1 (2.4.4)."},
 "6-26":{e:"Art. 17.2. Además, el art. 63 permite a las pymes sin empresas asociadas ni vinculadas cumplir algunos elementos de forma simplificada."},
+"6-27":{q:"Un banco es proveedor de un sistema de IA de alto riesgo y ya cumple su gobernanza interna sectorial. ¿Qué debe implantar igualmente (art. 17.4)?"},
 "7-6":{a:["Sigue obligando a tomar medidas, sin exigir un nivel concreto por persona","Se eliminó por completo del texto del Reglamento y ya no obliga a nadie","Pasó a aplicarse únicamente a partir del año 2030 en toda la Unión","Obliga ahora solo a las administraciones públicas, no a las empresas"],e:"Art. 4.1 (texto consolidado): proveedores y responsables del despliegue «adoptarán medidas». Sigue siendo una obligación, aunque más suave que la original."},
 "7-11":{e:"TJUE, sentencia de 7 dic 2023, C-634/21 (SCHUFA): cuenta si la decisión final depende en gran medida del scoring."},
 "7-14":{e:"Art. 4 bis (nuevo). Solo si otros datos, como los sintéticos o anonimizados, no bastan, y con límites de acceso, reutilización y borrado."},
