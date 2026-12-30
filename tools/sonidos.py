@@ -51,16 +51,3 @@ for i in range(2):wr(f'cae{i}',mix((lp(th[i],900),1,0),(lp(dec(rng.standard_norm
 wr('cas',mix((hp(rd(C+'metal-impact-sounds/clink3.wav'),2500),1,0),(hp(rd(C+'metal-impact-sounds/clink1_0.wav'),2500),.5,.11)),fo=.05)
 rl=rd(C+'gun-reload-sounds/assaultriflereload1_0.wav');wr('car',rl[hits(rl)[0]-int(.2*SR):] if hits(rl)[0]>.2*SR else rl)
 tr=rd(C+'rain-long-thunder/rain-thunder.ogg');k=int(np.argmax(env(tr,200)));wr('tru',hp(tr[max(0,k-int(1*SR)):k+int(6*SR)],25),fi=.3,fo=2.5,br=80)
-def loop(n,a,t0,d,x=2,**k):# bucle sin costura
-    a=a[int(t0*SR):int((t0+d+x)*SR)].copy();m=int(x*SR);w=np.linspace(0,1,m)**.5;a[:m]=a[:m]*w+a[-m:]*w[::-1];wr(n,a[:-m],pk=.7,fi=.0001,fo=.0001,br=64)
-loop('amb_dia',hp(rd(C+'amb-morning-sounds-perfect-loop/amb_morning_0.ogg'),120),5,24);loop('amb_gri',rd(C+'crickets-ambient-noise-loopable/crickets_1.mp3'),0,8.5);loop('amb_llu',rd(Z+'/amb-rain-loop-2/amb_rain2.ogg')[:SR*90],30,20)
-loop('amb_vie',hp(rd(Z+'-3/windy-ambient-noise/windy_ambiance_0.ogg')[:SR*100],60),20,24);loop('amb_fue',hp(rd(C+'fireplace-sound-loop/fire.wav'),180),3,12)
-# frente lejano: disparos y explosiones grabados, filtrados y con eco largo
-ak,mo=rd(F+'AK-47/C_29P.wav'),rd(F+'Mosin Nagant/M_21P.wav');D=30;b=np.zeros(int((D+8)*SR),np.float32)
-def put(a,t,g,f0):
-    a=lp(a,f0);a=a/np.abs(a).max()*g;i=int(t*SR);j=min(len(b),i+len(a));b[i:j]+=a[:j-i]
-for t in (1.5,9,17.2,24):put(ak[:int(5*SR)],t+rng.random(),.4,700)
-for t in (4,12.5,14,21,27):put(mo[int(.9*SR):int(4*SR)],t+rng.random(),.35,600)
-for t in (6.5,19,28.5):put(cf,t,.9,260)
-ir=rng.standard_normal(int(2.6*SR)).astype(np.float32)*np.exp(-np.arange(int(2.6*SR))/SR*2.4);n=len(b)+len(ir);w=np.fft.irfft(np.fft.rfft(b,n)*np.fft.rfft(lp(ir,900),n),n)[:len(b)];b=b*.35+w/np.abs(w).max()
-m=int(8*SR);b[:m]+=b[-m:];wr('amb_fre',b[:-m],pk=.7,fi=.0001,fo=.0001,br=64)

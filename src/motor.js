@@ -33,8 +33,8 @@ function startLevel(li){
   fit();if(R3.on)R3.start();else loadScene(li);const n=Math.min(MAXL,4+Math.floor(li/3));for(let i=0;i<n;i++)addSoldier(true);
   $('#lvTitle').textContent=`${li+1}. ${LV[li].n}`;hud();
   const h=$('#hint');h.style.opacity=1;h.textContent='Desliza para mover la escuadra. Dispara sola. Recoge el pergamino del oficial.';clearTimeout(startLevel.t);startLevel.t=setTimeout(()=>h.style.opacity=0,5500);
-  last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);ambStart();sfx.radio()}
-function stopGame(){cancelAnimationFrame(raf);ambStop();G=null}
+  last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);sfx.radio()}
+function stopGame(){cancelAnimationFrame(raf);G=null}
 function loading(li){stopGame();closeModal();$('#menu').classList.add('hidden');$('#game').classList.add('hidden');const b=$('#load'),p=$('#load i');b.classList.remove('hidden');$('#load b').textContent=`${li+1}. ${LV[li].n}`;b.style.backgroundImage=`linear-gradient(rgba(8,10,6,.25),rgba(8,10,6,.8)),url(img/v${li}.jpg)`;p.style.width='4%';
   const go=()=>{b.classList.add('hidden');startLevel(li)};let m=0;R3.ready=false;R3.load(li,k=>{m=Math.max(m,k);p.style.width=4+m*92+'%'}).then(()=>{R3.on=R3.ready=true;go()}).catch(e=>{console.warn('3D no disponible:',e);R3.fail=true;R3.on=false;go()})}
 function addSoldier(q){const i=G.squad.length;if(i>=MAXL)return;const s=SLOT[i];G.squad.push({x:clamp(G.px+s[0],14,W-14),cd:rnd(0,.4),fl:0,rc:0,ph:Math.random()*6});G.lives=G.squad.length;if(!q){dust(G.squad[i].x,SY+12,8);txt(G.squad[i].x,SY-40,'+1 soldado','#dcf0a0')}hud()}
@@ -44,7 +44,9 @@ function hud(){if(!G)return;$('#hSquad').innerHTML=Array.from({length:MAXL},(_,i
 function txt(x,y,s,c){G.texts.push({x,y,s,c,t:1.1})}
 function dust(x,y,n,c){if(R3.on)return R3.dust(x,y,n);for(let i=0;i<n;i++)G.smoke.push({x:x+rnd(-8,8),y:y+rnd(-4,4),vx:rnd(-26,26),vy:rnd(-22,-4),r:rnd(4,9),g:rnd(12,24),t:rnd(.4,.9),T:.9,c:c||L().dust})}
 function spark(x,y,n,c,v,ty){if(R3.on)return R3.spark(x,y,n,c,v,ty);for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-1,1)*(v||120),vy:rnd(-1.2,.3)*(v||120),t:rnd(.15,.45),c})}
-function frame(t){if(!G)return;if(G.state==='play'&&!R3.on)tuneQ(t-last);const raw=Math.max(0,(t-last)/1000),dt=Math.min(R3.on?.05:.033,raw);last=t;const pl=G.state==='play';if(pl)update(dt);if(!G)return;if(R3.on){amb3(dt);R3.frame(t,raw,pl)}else{ambient(dt);draw(t)}raf=requestAnimationFrame(frame)}
+/* un fallo en una imagen no detiene la partida; si se repite, pasa al dibujo sencillo */
+function frame(t){if(!G)return;raf=requestAnimationFrame(frame);try{step1(t)}catch(e){console.error(e);if(R3.on&&(frame.e=(frame.e||0)+1)>3)R3.fallback('Ha fallado el 3D. Sigues con los gráficos sencillos.')}}
+function step1(t){if(G.state==='play'&&!R3.on)tuneQ(t-last);const raw=Math.max(0,(t-last)/1000),dt=Math.min(R3.on?.05:.033,raw);last=t;const pl=G.state==='play';if(pl)update(dt);if(!G)return;if(R3.on){amb3(dt);R3.frame(t,raw,pl)}else{ambient(dt);draw(t)}}
 
 /* ---------- lógica ---------- */
 function spawn(type){const b=ET[type],li=G.li,hm=(1+li*.09+G.t/100*.3)*G.dif[2],el=[.68,.62,.76][li]||.85;
@@ -96,7 +98,7 @@ function update(dt){
   for(const q of G.tr){q.t+=dt;if(q.t>=q.d){if(R3.on)R3.bag(q.tx,q.ty);else{spark(q.tx,q.ty,3,'#ffd9a0',80);dust(q.tx,q.ty,1)}sfx.bag(q.tx)}}G.tr=G.tr.filter(q=>q.t<q.d);
   /* latido cuando quedan uno o dos soldados */
   if(G.lives<3){G.hb-=dt;if(G.hb<=0){G.hb=.95;sfx.beat()}}
-  ambTick(dt)}
+  }
 function bossMove(e,dt){const ty=BARR*.42;e.fl=Math.max(0,e.fl-dt);e.ph+=dt*3;if(e.y<ty)e.y+=e.sp*VS()*1.6*dt;else e.x=W/2+Math.sin((e.ln+=dt*.55))*W*.33;
   $('#boss i').style.width=100*Math.max(0,e.hp/e.hpMax)+'%';
   e.aim-=dt;if(e.aim<=1.15&&!e.tx){e.tx=clamp(G.px+rnd(-20,20),20,W-20);sfx.warn()}

@@ -5,7 +5,7 @@ Juego web personal para estudiar el Reglamento (UE) 2024/1689 (AI Act). Uso priv
 (p. ej. Omnibus digital de IA) debe contrastarse con EUR-Lex/BOE/AESIA. Marcar dudas como `[VERIFICAR]`.
 
 ## Estructura
-- `src/` — `template.html`, `style.css`, `estudio.js` (menú, repaso espaciado, simulacro, expedientes), `motor.js` (lógica del combate), `tres.js` (combate en 3D con three.js), `visual.js` (biblioteca, calendario, mapa de la ley, anexos, recorridos y ejercicios), `audio.js` (grabaciones reales con respaldo sintetizado, sin música), `fondo.js` y `dibujo.js` (gráficos sencillos en 2D, de reserva).
+- `src/` — `template.html`, `style.css`, `estudio.js` (menú, repaso espaciado, simulacro, expedientes), `motor.js` (lógica del combate), `tres.js` (combate en 3D con three.js), `visual.js` (biblioteca, calendario, mapa de la ley, anexos, recorridos y ejercicios), `audio.js` (solo efectos grabados, sin música ni fondo; con respaldo sintetizado), `fondo.js` y `dibujo.js` (gráficos sencillos en 2D, de reserva).
 - `data/11_biblioteca.js` (fichas desarrolladas) y `data/12_visual.js` (fechas, capítulos y anexos): al cambiar la norma, se actualizan aquí.
 - `assets/snd/` — sonidos.
 - `assets/r3/`, `assets/lib/` — modelos, texturas y three.js del modo 3D; origen y licencias en `CREDITOS.md`. `tools/` contiene los scripts que los generaron.

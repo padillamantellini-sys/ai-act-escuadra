@@ -15,5 +15,4 @@
 | Recurso | Origen | Licencia |
 |---|---|---|
 | Disparos (1911, AR-15, AK-47, Mosin Nagant, Mossberg) | The Free Firearm Sound Library, de Ben Jaszczak y equipo, vía buddingmonkey/FreeFirearmsSFXLibrary | CC0 |
-| Explosiones, impactos, metal, pasos, trueno, viento, lluvia, grillos, amanecer y fuego | OpenGameArt, vía zuujis-cc0/opengameart-sound-effect (1, 3, 6 y 9) | CC0 según esa copia |
-| Frente lejano | mezcla propia de las grabaciones anteriores | CC0 |
+| Explosiones, impactos, metal, pasos y trueno | OpenGameArt, vía zuujis-cc0/opengameart-sound-effect (1, 3, 6 y 9) | CC0 según esa copia |
